@@ -250,10 +250,21 @@ pre { margin: 0; padding: 12px; border-radius: 12px; background: #0f1019; overfl
 .sample-files { margin-top: 12px; color: var(--muted); }
 .sample-files summary { cursor: pointer; }
 
-.lab-bubbles:has(.lab-bubble:nth-child(3)) .lab-bubble:nth-child(3) {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: calc((100% - 12px) / 2);
+.lab-bubbles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-bubbles .lab-bubble { aspect-ratio: auto; min-height: 142px; }
+.lab-bubbles .lab-bubble strong { font-size: clamp(1.05rem, 1.8vw, 1.6rem); }
+.lab-bubbles .lab-bubble:nth-child(3) {
   background: radial-gradient(circle at 34% 23%, #ffe7f6, #f1bbd7 60%, #ce8faf);
   border-color: #ffe0f1;
+}
+.lab-bubbles .lab-bubble:nth-child(4) {
+  background: radial-gradient(circle at 34% 23%, #e0faff, #a9dde9 60%, #80b8ce);
+  border-color: #e0faff;
+}
+.lab-bubbles .lab-bubble:nth-child(5) {
+  background: radial-gradient(circle at 34% 23%, #fff2d7, #f2cf94 60%, #c69d65);
+  border-color: #fff2d7;
+}
+@media (max-width: 1050px) {
+  .lab-bubbles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

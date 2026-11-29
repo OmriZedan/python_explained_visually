@@ -8,6 +8,10 @@ const labs = [
     intro: 'Work with ranges, nested lists, text files, and dates.', subjects: lab3Subjects },
   { number: '04', path: '#/lab-4', title: 'Loops and number bases',
     intro: 'Transform collections, convert fractions between number bases, and reshape tables.', subjects: lab4Subjects },
+  { number: '05', path: '#/lab-5', title: 'Sorting and sort keys',
+    intro: 'Order values, compare sequences, and sort by computed keys.', subjects: lab5Subjects },
+  { number: '06', path: '#/lab-6', title: 'Timing and efficiency',
+    intro: 'Filter measurements, warm up benchmarks, and compare how work grows.', subjects: lab6Subjects },
 ];
 const drafts = new Map();
 let leavePage = () => {};

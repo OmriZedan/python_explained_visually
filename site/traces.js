@@ -145,3 +145,7 @@ function parseIntegerList(text) {
   }
   return tokens.map(Number);
 }
+
+function functionExercise(title, prompt, signature, expressions, expected) {
+  return labExercise(title, prompt, `def ${signature}:\n    pass\n`, expressions.map((expression) => `print(${expression})`).join('\n'), expected);
+}
