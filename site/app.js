@@ -1,16 +1,21 @@
 const app = document.querySelector('#app');
 const back = document.querySelector('#back');
 const home = '#/';
-const lab = '#/lab-2';
+const labs = [
+  { number: '02', path: '#/lab-2', title: 'Python foundations',
+    intro: 'Explore the building blocks behind your first Python programs.', subjects },
+  { number: '03', path: '#/lab-3', title: 'Sequences and data',
+    intro: 'Work with ranges, nested lists, text files, and dates.', subjects: lab3Subjects },
+];
 const drafts = new Map();
 let leavePage = () => {};
 
-function lessonPath(subject) {
-  return `${lab}/${subject.id}`;
+function lessonPath(lab, subject) {
+  return `${lab.path}/${subject.id}`;
 }
 
-function practicePath(subject, index = 0) {
-  const path = `${lessonPath(subject)}/practice`;
+function practicePath(lab, subject, index = 0) {
+  const path = `${lessonPath(lab, subject)}/practice`;
   return index === 0 ? path : `${path}/${index + 1}`;
 }
 
@@ -28,35 +33,38 @@ function showHome() {
       </div>
       <div class="orbit">
         <div class="orbit-ring" aria-hidden="true"></div>
-        <a class="lab-bubble" href="${lab}">
-          <span class="bubble-top">Lab 02</span>
-          <strong>Python<br>foundations</strong>
-          <span class="bubble-bottom">Explore lab</span>
-        </a>
+        <div class="lab-bubbles" aria-label="Available labs">
+          ${labs.map((lab) => `
+            <a class="lab-bubble" href="${lab.path}">
+              <span class="bubble-top">Lab ${lab.number}</span>
+              <strong>${lab.title}</strong>
+              <span class="bubble-bottom">Explore lab</span>
+            </a>`).join('')}
+        </div>
       </div>
     </section>`;
 }
 
-function showLab() {
+function showLab(lab) {
   app.innerHTML = `
     <section>
-      <p class="eyebrow">Lab 02</p>
-      <h1 class="page-title">Python foundations</h1>
-      <p class="intro">Explore the building blocks behind your first Python programs.</p>
-      <ul class="topics" aria-label="Lab 2 subjects">
-        ${subjects.map((subject) => `
-          <li><a class="topic active-topic" href="${lessonPath(subject)}"><strong>${subject.title}</strong><span>Example and practice</span></a></li>
+      <p class="eyebrow">Lab ${lab.number}</p>
+      <h1 class="page-title">${lab.title}</h1>
+      <p class="intro">${lab.intro}</p>
+      <ul class="topics" aria-label="Lab ${Number(lab.number)} subjects">
+        ${lab.subjects.map((subject) => `
+          <li><a class="topic active-topic" href="${lessonPath(lab, subject)}"><strong>${subject.title}</strong><span>Example and practice</span></a></li>
         `).join('')}
       </ul>
     </section>`;
 }
 
-function showExample(subject) {
-  const playable = subject.id === 'warm-up';
-  const trace = exampleTraces[subject.id];
+function showExample(lab, subject) {
+  const playable = lab.number === '02' && subject.id === 'warm-up';
+  const trace = subject.trace ?? exampleTraces[subject.id];
   app.innerHTML = `
     <section>
-      <p class="eyebrow">Lab 02 / ${subject.title}</p>
+      <p class="eyebrow">Lab ${lab.number} / ${subject.title}</p>
       <h1 class="page-title">${subject.heading}</h1>
       <p class="intro">${subject.concept}</p>
       <div class="lesson-grid">
@@ -68,7 +76,7 @@ function showExample(subject) {
               ? `${escapeText(trace.code)}\n\n<span id="trace-call" class="trace-line"></span>`
               : escapeText(subject.code)}</code></pre>
           <h2 class="output-title">Console output</h2>
-          <pre>${(playable || trace) ? '<span id="trace-output" class="empty">Waiting for Play</span>' : escapeText(subject.output)}</pre>
+          <pre class="example-output">${(playable || trace) ? '<span id="trace-output" class="empty">Waiting for Play</span>' : escapeText(subject.output)}</pre>
         </section>
         <section class="panel" aria-labelledby="mental-model">
           <h2 id="mental-model">${subject.model}</h2>
@@ -109,7 +117,7 @@ function showExample(subject) {
             </form>`}
         </section>
       </div>
-      <a class="practice-link" href="${practicePath(subject)}">Do it yourself</a>
+      <a class="practice-link" href="${practicePath(lab, subject)}">Do it yourself</a>
     </section>`;
   if (playable) bindOddTrace();
   else bindExampleTrace(trace);
@@ -270,11 +278,11 @@ function bindExampleTrace(trace) {
   leavePage = () => clearTimeout(timer);
 }
 
-function showExercise(subject, index) {
+function showExercise(lab, subject, index) {
   const { starter: template, expected: target, prompt, title, check, inputs, useLeapDraft,
-    useMessageDraft, dynamicYear } = subject.exercises[index];
+    useMessageDraft, dynamicYear, files } = subject.exercises[index];
   const priorIndex = useLeapDraft ? 0 : useMessageDraft ? 1 : null;
-  const priorCode = priorIndex === null ? '' : drafts.get(practicePath(subject, priorIndex));
+  const priorCode = priorIndex === null ? '' : drafts.get(practicePath(lab, subject, priorIndex));
   const starter = priorCode ? `${priorCode.trimEnd()}\n\n${template}` : template;
   const year = new Date().getFullYear();
   const expected = dynamicYear ? [2000, 2100, year].map((sample) => {
@@ -284,22 +292,27 @@ function showExercise(subject, index) {
     return `Year ${sample} ${tense} a leap year`;
   }).join('\n') : target;
   const checks = dynamicYear ? `${check}\nprint(leap_year_user_message(${year}))` : check;
-  const path = practicePath(subject, index);
+  const path = practicePath(lab, subject, index);
   app.innerHTML = `
     <section>
-      <p class="eyebrow">Lab 02 / ${subject.title} / Practice</p>
+      <p class="eyebrow">Lab ${lab.number} / ${subject.title} / Practice</p>
       <h1 class="page-title">Do it yourself.</h1>
       <div class="practice-nav">
-        <a class="practice-link" href="${lessonPath(subject)}">Back to example</a>
+        <a class="practice-link" href="${lessonPath(lab, subject)}">Back to example</a>
         <nav class="exercise-picker" aria-label="Exercises">
           ${subject.exercises.map((item, position) => `
-            <a href="${practicePath(subject, position)}"${position === index ? ' aria-current="page"' : ''}>${item.title}</a>
+            <a href="${practicePath(lab, subject, position)}"${position === index ? ' aria-current="page"' : ''}>${item.title}</a>
           `).join('')}
         </nav>
       </div>
       <h2 class="exercise-title">${title}</h2>
       <p class="intro exercise-prompt">${escapeText(prompt)}</p>
       ${checks ? '<p class="exercise-note">Run code calls your function with sample inputs and displays its return values.</p>' : ''}
+      ${files ? `<details class="sample-files">
+        <summary>View sample files</summary>
+        ${Object.entries(files).map(([name, contents]) =>
+          `<p><code>${escapeText(name)}</code></p><pre>${escapeText(contents)}</pre>`).join('')}
+      </details>` : ''}
       <div class="lesson-grid exercise-grid">
         <section class="panel" aria-labelledby="editor-title">
           <h2 id="editor-title"><label for="python-code">Your Python code</label></h2>
@@ -395,7 +408,7 @@ function showExercise(subject, index) {
         showResult(message, [data.stdout, data.stderr].filter(Boolean).join('\n'));
       }
     };
-    worker.postMessage({ code: editor.value, checks, inputs });
+    worker.postMessage({ code: editor.value, checks, inputs, files });
   }
 
   editor.value = drafts.get(path) ?? starter;
@@ -417,14 +430,16 @@ function route(moveFocus = false) {
   const path = location.hash || home;
   const pages = {
     [home]: [showHome, home, 'Labs'],
-    [lab]: [showLab, home, 'Lab 2'],
   };
-  for (const subject of subjects) {
-    const example = lessonPath(subject);
-    pages[example] = [() => showExample(subject), lab, subject.title];
-    subject.exercises.forEach((item, index) => {
-      pages[practicePath(subject, index)] = [() => showExercise(subject, index), example, item.title];
-    });
+  for (const lab of labs) {
+    pages[lab.path] = [() => showLab(lab), home, `Lab ${Number(lab.number)}`];
+    for (const subject of lab.subjects) {
+      const example = lessonPath(lab, subject);
+      pages[example] = [() => showExample(lab, subject), lab.path, subject.title];
+      subject.exercises.forEach((item, index) => {
+        pages[practicePath(lab, subject, index)] = [() => showExercise(lab, subject, index), example, item.title];
+      });
+    }
   }
   const page = Object.hasOwn(pages, path) ? pages[path] : null;
   back.href = page ? page[1] : home;

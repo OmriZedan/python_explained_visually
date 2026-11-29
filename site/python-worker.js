@@ -1,7 +1,7 @@
 const indexURL = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 const outputLimit = 4000;
 
-self.onmessage = async ({ data: { code, checks, inputs } }) => {
+self.onmessage = async ({ data: { code, checks, inputs, files } }) => {
   let python;
   try {
     importScripts(indexURL + 'pyodide.js');
@@ -26,6 +26,7 @@ self.onmessage = async ({ data: { code, checks, inputs } }) => {
   self.postMessage({ type: 'ready' });
 
   try {
+    for (const [path, content] of Object.entries(files ?? {})) python.FS.writeFile(path, content);
     if (inputs) {
       // Reproduce the lab transcript with scripted responses in the browser.
       python.runPython(`_lab_inputs = iter(${JSON.stringify(inputs)})

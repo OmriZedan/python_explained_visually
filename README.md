@@ -18,8 +18,13 @@ Open a topic to see a worked example. Select **Do it yourself** to practice the 
 
 The visual examples run offline. The practice page uses Pyodide and needs an internet connection when the runtime files are not cached.
 
+## Teach with Lab 3
+
+Open **Sequences and data** for animated examples and runnable exercises covering the warm-up, integer ranges, addition tables, text analysis, and the CSV/date bonus. Browser exercises use small sample texts and files. Use the course templates and supplied corpus for the full author comparison, and the local Matplotlib script for the final charts.
+
 ## Project structure
 
 - `site/lab-2.js` holds the examples, exercises, and sample checks.
+- `site/lab-3.js` holds Lab 3 examples, exercises, and sample files.
 - `site/app.js` renders the pages and manages navigation and drafts.
 - `site/python-worker.js` runs practice code in a browser worker.
