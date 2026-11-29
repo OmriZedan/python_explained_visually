@@ -52,6 +52,7 @@ function showLab() {
 }
 
 function showExample(subject) {
+  const playable = subject.id === 'warm-up';
   app.innerHTML = `
     <section>
       <p class="eyebrow">Lab 02 / ${subject.title}</p>
@@ -60,21 +61,124 @@ function showExample(subject) {
       <div class="lesson-grid">
         <section class="panel" aria-labelledby="example-code">
           <h2 id="example-code">Python code</h2>
-          <pre><code>${escapeText(subject.code)}</code></pre>
+          <pre><code>${playable
+            ? 'def is_odd(n):\n<span class="trace-line">    return <span id="trace-modulo">n % 2</span> == 1</span>\n\n<span id="trace-call" class="trace-line">print(is_odd(5))</span>'
+            : escapeText(subject.code)}</code></pre>
           <h2 class="output-title">Console output</h2>
-          <pre>${escapeText(subject.output)}</pre>
+          <pre>${playable ? '<span id="trace-output" class="empty">Waiting for Play</span>' : escapeText(subject.output)}</pre>
         </section>
         <section class="panel" aria-labelledby="mental-model">
           <h2 id="mental-model">${subject.model}</h2>
-          <ol class="model-stages">
-            ${subject.stages.map(([label, value]) => `
-              <li><span>${label}</span><code>${escapeText(value)}</code></li>
-            `).join('')}
-          </ol>
+          ${playable ? `
+            <form class="trace-form">
+              <ol class="model-stages trace-stages">
+                <li>
+                  <label for="trace-argument">Argument</label>
+                  <input id="trace-argument" type="text" inputmode="text" value="5" maxlength="120"
+                    autocomplete="off" spellcheck="false" aria-describedby="trace-status">
+                </li>
+                <li><span>Remainder</span><code id="trace-remainder">—</code></li>
+                <li><span>Return value</span><code id="trace-result">—</code></li>
+              </ol>
+              <div class="controls trace-controls">
+                <button class="primary-button" type="submit">Play</button>
+                <p id="trace-status" class="run-status" role="status">Enter any whole number, including zero or a negative number.</p>
+              </div>
+            </form>` : `
+            <ol class="model-stages">
+              ${subject.stages.map(([label, value]) => `
+                <li><span>${label}</span><code>${escapeText(value)}</code></li>
+              `).join('')}
+            </ol>`}
         </section>
       </div>
       <a class="practice-link" href="${practicePath(subject)}">Do it yourself</a>
     </section>`;
+  if (playable) bindOddTrace();
+}
+
+function bindOddTrace() {
+  const form = app.querySelector('.trace-form');
+  const input = form.querySelector('input');
+  const rows = [...form.querySelectorAll('li')];
+  const status = form.querySelector('#trace-status');
+  const call = app.querySelector('#trace-call');
+  const modulo = app.querySelector('#trace-modulo');
+  const remainder = form.querySelector('#trace-remainder');
+  const result = form.querySelector('#trace-result');
+  const output = app.querySelector('#trace-output');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let timers = [];
+
+  function cancel() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  function reset() {
+    cancel();
+    rows.forEach((row) => row.classList.remove('trace-revealed'));
+    call.classList.remove('trace-highlight');
+    modulo.classList.remove('trace-highlight');
+    remainder.textContent = '—';
+    result.textContent = '—';
+    output.textContent = 'Waiting for Play';
+    output.classList.add('empty');
+    status.textContent = '';
+    status.removeAttribute('data-tone');
+    input.removeAttribute('aria-invalid');
+    call.textContent = 'print(is_odd(n))';
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    reset();
+    const value = input.value.trim();
+    if (!/^[+-]?[0-9]+$/.test(value)) {
+      input.setAttribute('aria-invalid', 'true');
+      status.dataset.tone = 'error';
+      status.textContent = 'Enter a whole number such as -3, 0, or 12.';
+      input.focus();
+      return;
+    }
+
+    const argument = BigInt(value);
+    // Python’s remainder takes the sign of the divisor.
+    const rest = (argument % 2n + 2n) % 2n;
+    const isOdd = rest === 1n;
+    const label = isOdd ? 'True' : 'False';
+    call.textContent = `print(is_odd(${argument}))`;
+    output.textContent = 'Running…';
+    call.classList.add('trace-highlight');
+    rows[0].classList.add('trace-revealed');
+    status.textContent = 'The function receives your argument as n.';
+
+    function revealRemainder() {
+      call.classList.remove('trace-highlight');
+      modulo.classList.add('trace-highlight');
+      remainder.textContent = `${argument} % 2 = ${rest}`;
+      rows[1].classList.add('trace-revealed');
+      status.textContent = `Dividing by 2 leaves a remainder of ${rest}.`;
+    }
+
+    function revealResult() {
+      modulo.classList.remove('trace-highlight');
+      result.textContent = `${rest} == 1 → ${label}`;
+      rows[2].classList.add('trace-revealed');
+      output.textContent = label;
+      output.classList.remove('empty');
+      status.textContent = `The function returns ${label}. ${argument} is ${isOdd ? 'odd' : 'even'}.`;
+    }
+
+    if (reducedMotion.matches) {
+      revealRemainder();
+      revealResult();
+    } else {
+      timers = [setTimeout(revealRemainder, 480), setTimeout(revealResult, 1050)];
+    }
+  });
+  input.addEventListener('input', reset);
+  leavePage = cancel;
 }
 
 function showExercise(subject, index) {

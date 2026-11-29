@@ -188,3 +188,31 @@ pre { margin: 0; padding: 12px; border-radius: 12px; background: #0f1019; overfl
 .exercise-prompt { margin-top: 8px; }
 .exercise-grid { margin-top: 22px; }
 .exercise-note { margin: 10px 0 0; color: var(--muted); }
+
+.trace-line { display: inline-block; min-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+.trace-highlight { background: #3b3356; color: #e7dfff; border-radius: 4px; }
+.trace-stages li { position: relative; border: 1px solid transparent; transition: border-color 220ms, background 220ms; }
+.trace-stages input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid #7467a3;
+  border-radius: 8px;
+  background: #10111b;
+  color: #f5f5fa;
+  font: 1rem var(--mono);
+}
+.trace-stages input[aria-invalid="true"] { border-color: #ffafa9; }
+.trace-stages .trace-revealed { border-color: #a497dc; background: #302749; }
+.trace-revealed code { animation: trace-reveal 370ms both; }
+.trace-stages .trace-revealed:last-child { border-color: var(--accent); }
+.trace-revealed:last-child code { color: var(--accent); }
+.trace-controls { align-items: flex-start; margin-top: 16px; }
+.trace-controls .run-status { margin: 6px 0 0; line-height: 1.4; }
+@keyframes trace-reveal {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-revealed code { animation: none; }
+}
