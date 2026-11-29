@@ -3,6 +3,11 @@ const back = document.querySelector('#back');
 const home = '#/';
 const lab = '#/lab-2';
 const lesson = '#/lab-2/for-loop';
+const exercise = '#/lab-2/for-loop/practice';
+const starter = 'numbers = [2, 4, 6]\n\nfor number in numbers:\n    print(____)\n';
+const expected = '4\n8\n12';
+let draft = starter;
+let leavePage = () => {};
 
 const subjects = [
   'Function definitions', 'Basic arithmetic', 'If statements', 'For loops',
@@ -69,6 +74,7 @@ function showLesson() {
           </div>
         </section>
       </div>
+      <a class="practice-link" href="${exercise}">Do it yourself</a>
     </section>`;
 
   const total = numbers.length * 2 + 1;
@@ -119,12 +125,132 @@ function showLesson() {
   renderStep();
 }
 
+function showExercise() {
+  app.innerHTML = `
+    <section>
+      <p class="eyebrow">Lab 02 / For loops / Practice</p>
+      <h1 class="page-title">Do it yourself.</h1>
+      <p class="intro">Use the loop to double each number. Replace <code>____</code> with an expression that uses <code>number</code>. Print each result on its own line.</p>
+      <div class="lesson-grid exercise-grid">
+        <section class="panel" aria-labelledby="editor-title">
+          <h2 id="editor-title"><label for="python-code">Your Python code</label></h2>
+          <textarea id="python-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="10000"></textarea>
+          <div class="controls">
+            <button id="run-code" class="primary-button" type="button">Run code</button>
+            <button id="reset-code" type="button">Reset code</button>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="expected-title">
+          <h2 id="expected-title">Expected output</h2>
+          <pre>${expected}</pre>
+          <h2 class="output-title">Your output</h2>
+          <pre id="exercise-output" class="output empty">No output yet</pre>
+          <p id="run-status" class="run-status" role="status"></p>
+        </section>
+      </div>
+    </section>`;
+
+  const editor = app.querySelector('#python-code');
+  const run = app.querySelector('#run-code');
+  const reset = app.querySelector('#reset-code');
+  const output = app.querySelector('#exercise-output');
+  const status = app.querySelector('#run-status');
+  let worker;
+  let timeout;
+
+  function stopRun() {
+    clearTimeout(timeout);
+    worker?.terminate();
+    worker = undefined;
+    run.textContent = 'Run code';
+  }
+
+  function showResult(message, content = '', tone = '') {
+    status.textContent = message;
+    status.dataset.tone = tone;
+    output.textContent = content || 'No output yet';
+    output.classList.toggle('empty', !content);
+  }
+
+  function startRun() {
+    if (worker) {
+      stopRun();
+      showResult('Run stopped.');
+      return;
+    }
+
+    const loadError = 'Python could not start. Check your internet connection and try again.';
+    try {
+      worker = new Worker('python-worker.js');
+    } catch {
+      showResult(loadError, '', 'error');
+      return;
+    }
+
+    run.textContent = 'Stop run';
+    showResult('Loading Python…');
+    timeout = setTimeout(() => {
+      stopRun();
+      showResult(loadError, '', 'error');
+    }, 30000);
+
+    const activeWorker = worker;
+    worker.onerror = () => {
+      if (worker !== activeWorker) return;
+      stopRun();
+      showResult(loadError, '', 'error');
+    };
+    worker.onmessage = ({ data }) => {
+      if (worker !== activeWorker) return;
+      if (data.type === 'ready') {
+        clearTimeout(timeout);
+        showResult('Running your code…');
+        timeout = setTimeout(() => {
+          stopRun();
+          showResult('The run took too long. Check your loops and try again.', '', 'error');
+        }, 3000);
+        return;
+      }
+
+      stopRun();
+      if (data.type === 'load-error') showResult(loadError, '', 'error');
+      else if (data.error) {
+        showResult('Python stopped with an error. Edit your code and try again.',
+          [data.stdout, data.stderr, data.error].filter(Boolean).join('\n'), 'error');
+      } else if (!data.truncated && !data.stderr && data.stdout.trim() === expected) {
+        showResult('Your output matches!', data.stdout, 'success');
+      } else {
+        const message = data.truncated
+          ? 'Output limit reached. Check how much your code prints.'
+          : 'Compare your output with the expected output and try again.';
+        showResult(message, [data.stdout, data.stderr].filter(Boolean).join('\n'));
+      }
+    };
+    worker.postMessage(editor.value);
+  }
+
+  editor.value = draft;
+  editor.addEventListener('input', () => { draft = editor.value; });
+  run.addEventListener('click', startRun);
+  reset.addEventListener('click', () => {
+    stopRun();
+    draft = starter;
+    editor.value = draft;
+    showResult('');
+    editor.focus();
+  });
+  leavePage = stopRun;
+}
+
 function route(moveFocus = false) {
+  leavePage();
+  leavePage = () => {};
   const path = location.hash || home;
   const pages = {
     [home]: [showHome, home, 'Labs'],
     [lab]: [showLab, home, 'Lab 2'],
     [lesson]: [showLesson, lab, 'For loops'],
+    [exercise]: [showExercise, lesson, 'Do it yourself'],
   };
   const page = Object.hasOwn(pages, path) ? pages[path] : null;
   back.href = page ? page[1] : home;
