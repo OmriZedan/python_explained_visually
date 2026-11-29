@@ -1,7 +1,7 @@
 const indexURL = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 const outputLimit = 4000;
 
-self.onmessage = async ({ data: code }) => {
+self.onmessage = async ({ data: { code, checks, inputs } }) => {
   let python;
   try {
     importScripts(indexURL + 'pyodide.js');
@@ -26,8 +26,21 @@ self.onmessage = async ({ data: code }) => {
   self.postMessage({ type: 'ready' });
 
   try {
+    if (inputs) {
+      // Reproduce the lab transcript with scripted responses in the browser.
+      python.runPython(`_lab_inputs = iter(${JSON.stringify(inputs)})
+def input(prompt=""):
+    try:
+        value = next(_lab_inputs)
+    except StopIteration:
+        raise EOFError("No more supplied input") from None
+    print(prompt + value)
+    return value
+`, { filename: 'lab-input.py' });
+    }
     const value = python.runPython(code, { filename: 'exercise.py' });
     if (value instanceof python.ffi.PyProxy) value.destroy();
+    if (checks) python.runPython(checks, { filename: 'lab-check.py' });
   } catch (error) {
     const traceback = String(error.message).trim();
     const exerciseFrame = traceback.indexOf('  File "exercise.py"');

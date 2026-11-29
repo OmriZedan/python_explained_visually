@@ -2,8 +2,6 @@ const app = document.querySelector('#app');
 const back = document.querySelector('#back');
 const home = '#/';
 const lab = '#/lab-2';
-const lesson = '#/lab-2/for-loop';
-const exercise = '#/lab-2/for-loop/practice';
 const drafts = new Map();
 let leavePage = () => {};
 
@@ -53,84 +51,6 @@ function showLab() {
     </section>`;
 }
 
-function showLesson() {
-  const numbers = [2, 4, 6];
-  let step = 0;
-  app.innerHTML = `
-    <section>
-      <p class="eyebrow">Lab 02 / For loops</p>
-      <h1 class="page-title">One item at a time.</h1>
-      <p class="intro">A <code>for</code> loop takes each item in order and runs its indented body once for that item.</p>
-      <div class="lesson-grid">
-        <section class="panel" aria-labelledby="code-title">
-          <h2 id="code-title">Python code</h2>
-          <pre aria-label="Example Python code"><code><span class="line" data-line="1"><span class="syntax">for</span> number <span class="syntax">in</span> [2, 4, 6]:</span><span class="line" data-line="2">    <span class="call">print</span>(number)</span></code></pre>
-          <h2 class="output-title">Console output</h2>
-          <pre id="output" class="output"></pre>
-        </section>
-        <section class="panel visual" aria-labelledby="visual-title">
-          <h2 id="visual-title">List and loop variable</h2>
-          <ol class="values" aria-label="List items">${numbers.map((number) => `<li>${number}</li>`).join('')}</ol>
-          <div class="binding"><code>number</code><span id="binding-value"></span></div>
-          <p id="explain" class="explain" role="status"></p>
-          <div class="controls">
-            <button id="step" type="button">Step</button>
-            <button id="reset" type="button">Reset</button>
-            <span id="progress"></span>
-          </div>
-        </section>
-      </div>
-      <a class="practice-link" href="${exercise}">Do it yourself</a>
-    </section>`;
-
-  const total = numbers.length * 2 + 1;
-  const items = [...app.querySelectorAll('.values li')];
-  const lines = [...app.querySelectorAll('.line')];
-  const stepButton = app.querySelector('#step');
-  const resetButton = app.querySelector('#reset');
-
-  function renderStep() {
-    const finished = step === total;
-    const index = Math.floor((step - 1) / 2);
-    const current = numbers[Math.min(index, numbers.length - 1)];
-    const printed = Math.min(Math.floor(step / 2), numbers.length);
-    const binding = app.querySelector('#binding-value');
-    const output = app.querySelector('#output');
-    const explanation = app.querySelector('#explain');
-    const currentLine = step === 0 || finished ? 0 : step % 2 === 1 ? 1 : 2;
-
-    items.forEach((item, position) => {
-      const selected = position === index && !finished;
-      item.classList.toggle('selected', selected);
-      if (selected) item.setAttribute('aria-current', 'true');
-      else item.removeAttribute('aria-current');
-    });
-    lines.forEach((line) => line.classList.toggle('executing', Number(line.dataset.line) === currentLine));
-
-    binding.textContent = step === 0 ? 'Unassigned' : current;
-    output.textContent = numbers.slice(0, printed).join('\n') || 'No output yet';
-    output.classList.toggle('empty', printed === 0);
-    if (step === 0) explanation.textContent = 'Press Step to assign the first list item to number.';
-    else if (finished) explanation.textContent = 'The list is exhausted. The loop ends and number still holds 6.';
-    else if (currentLine === 1) explanation.textContent = `Python takes the next item, ${current}, and assigns it to number.`;
-    else explanation.textContent = `The loop body prints ${current}, the current value of number.`;
-    app.querySelector('#progress').textContent = `${step} / ${total}`;
-    if (finished && document.activeElement === stepButton) resetButton.focus();
-    stepButton.disabled = finished;
-  }
-
-  stepButton.addEventListener('click', () => {
-    step += 1;
-    renderStep();
-  });
-  resetButton.addEventListener('click', () => {
-    step = 0;
-    renderStep();
-    stepButton.focus();
-  });
-  renderStep();
-}
-
 function showExample(subject) {
   app.innerHTML = `
     <section>
@@ -158,7 +78,19 @@ function showExample(subject) {
 }
 
 function showExercise(subject, index) {
-  const { starter, expected, prompt, title } = subject.exercises[index];
+  const { starter: template, expected: target, prompt, title, check, inputs, useLeapDraft,
+    useMessageDraft, dynamicYear } = subject.exercises[index];
+  const priorIndex = useLeapDraft ? 0 : useMessageDraft ? 1 : null;
+  const priorCode = priorIndex === null ? '' : drafts.get(practicePath(subject, priorIndex));
+  const starter = priorCode ? `${priorCode.trimEnd()}\n\n${template}` : template;
+  const year = new Date().getFullYear();
+  const expected = dynamicYear ? [2000, 2100, year].map((sample) => {
+    const leap = sample % 4 === 0 && (sample % 100 !== 0 || sample % 400 === 0);
+    const tense = sample < year ? (leap ? 'was' : 'was not')
+      : sample === year ? (leap ? 'is' : 'is not') : (leap ? 'will be' : 'will not be');
+    return `Year ${sample} ${tense} a leap year`;
+  }).join('\n') : target;
+  const checks = dynamicYear ? `${check}\nprint(leap_year_user_message(${year}))` : check;
   const path = practicePath(subject, index);
   app.innerHTML = `
     <section>
@@ -174,6 +106,7 @@ function showExercise(subject, index) {
       </div>
       <h2 class="exercise-title">${title}</h2>
       <p class="intro exercise-prompt">${escapeText(prompt)}</p>
+      ${checks ? '<p class="exercise-note">Run code calls your function with sample inputs and displays its return values.</p>' : ''}
       <div class="lesson-grid exercise-grid">
         <section class="panel" aria-labelledby="editor-title">
           <h2 id="editor-title"><label for="python-code">Your Python code</label></h2>
@@ -260,7 +193,7 @@ function showExercise(subject, index) {
       else if (data.error) {
         showResult('Python stopped with an error. Edit your code and try again.',
           [data.stdout, data.stderr, data.error].filter(Boolean).join('\n'), 'error');
-      } else if (!data.truncated && !data.stderr && data.stdout.trim() === expected) {
+      } else if (!data.truncated && !data.stderr && data.stdout.trim() === expected.trim()) {
         showResult('Your output matches!', data.stdout, 'success');
       } else {
         const message = data.truncated
@@ -269,7 +202,7 @@ function showExercise(subject, index) {
         showResult(message, [data.stdout, data.stderr].filter(Boolean).join('\n'));
       }
     };
-    worker.postMessage(editor.value);
+    worker.postMessage({ code: editor.value, checks, inputs });
   }
 
   editor.value = drafts.get(path) ?? starter;
@@ -295,7 +228,7 @@ function route(moveFocus = false) {
   };
   for (const subject of subjects) {
     const example = lessonPath(subject);
-    pages[example] = [example === lesson ? showLesson : () => showExample(subject), lab, subject.title];
+    pages[example] = [() => showExample(subject), lab, subject.title];
     subject.exercises.forEach((item, index) => {
       pages[practicePath(subject, index)] = [() => showExercise(subject, index), example, item.title];
     });
