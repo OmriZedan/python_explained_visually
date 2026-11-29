@@ -4,15 +4,21 @@ const home = '#/';
 const lab = '#/lab-2';
 const lesson = '#/lab-2/for-loop';
 const exercise = '#/lab-2/for-loop/practice';
-const starter = 'numbers = [2, 4, 6]\n\nfor number in numbers:\n    print(____)\n';
-const expected = '4\n8\n12';
-let draft = starter;
+const drafts = new Map();
 let leavePage = () => {};
 
-const subjects = [
-  'Function definitions', 'Basic arithmetic', 'If statements', 'For loops',
-  'Fibonacci numbers', 'Euler’s number e', 'The None value', 'The round() function',
-];
+function lessonPath(subject) {
+  return `${lab}/${subject.id}`;
+}
+
+function practicePath(subject, index = 0) {
+  const path = `${lessonPath(subject)}/practice`;
+  return index === 0 ? path : `${path}/${index + 1}`;
+}
+
+function escapeText(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
 
 function showHome() {
   app.innerHTML = `
@@ -40,9 +46,9 @@ function showLab() {
       <h1 class="page-title">Python foundations</h1>
       <p class="intro">Explore the building blocks behind your first Python programs.</p>
       <ul class="topics" aria-label="Lab 2 subjects">
-        ${subjects.map((subject) => subject === 'For loops'
-          ? `<li><a class="topic active-topic" href="${lesson}"><strong>${subject}</strong><span>Open lesson</span></a></li>`
-          : `<li><div class="topic"><strong>${subject}</strong><span>In development</span></div></li>`).join('')}
+        ${subjects.map((subject) => `
+          <li><a class="topic active-topic" href="${lessonPath(subject)}"><strong>${subject.title}</strong><span>Example and practice</span></a></li>
+        `).join('')}
       </ul>
     </section>`;
 }
@@ -125,12 +131,49 @@ function showLesson() {
   renderStep();
 }
 
-function showExercise() {
+function showExample(subject) {
   app.innerHTML = `
     <section>
-      <p class="eyebrow">Lab 02 / For loops / Practice</p>
+      <p class="eyebrow">Lab 02 / ${subject.title}</p>
+      <h1 class="page-title">${subject.heading}</h1>
+      <p class="intro">${subject.concept}</p>
+      <div class="lesson-grid">
+        <section class="panel" aria-labelledby="example-code">
+          <h2 id="example-code">Python code</h2>
+          <pre><code>${escapeText(subject.code)}</code></pre>
+          <h2 class="output-title">Console output</h2>
+          <pre>${escapeText(subject.output)}</pre>
+        </section>
+        <section class="panel" aria-labelledby="mental-model">
+          <h2 id="mental-model">${subject.model}</h2>
+          <ol class="model-stages">
+            ${subject.stages.map(([label, value]) => `
+              <li><span>${label}</span><code>${escapeText(value)}</code></li>
+            `).join('')}
+          </ol>
+        </section>
+      </div>
+      <a class="practice-link" href="${practicePath(subject)}">Do it yourself</a>
+    </section>`;
+}
+
+function showExercise(subject, index) {
+  const { starter, expected, prompt, title } = subject.exercises[index];
+  const path = practicePath(subject, index);
+  app.innerHTML = `
+    <section>
+      <p class="eyebrow">Lab 02 / ${subject.title} / Practice</p>
       <h1 class="page-title">Do it yourself.</h1>
-      <p class="intro">Use the loop to double each number. Replace <code>____</code> with an expression that uses <code>number</code>. Print each result on its own line.</p>
+      <div class="practice-nav">
+        <a class="practice-link" href="${lessonPath(subject)}">Back to example</a>
+        <nav class="exercise-picker" aria-label="Exercises">
+          ${subject.exercises.map((item, position) => `
+            <a href="${practicePath(subject, position)}"${position === index ? ' aria-current="page"' : ''}>${item.title}</a>
+          `).join('')}
+        </nav>
+      </div>
+      <h2 class="exercise-title">${title}</h2>
+      <p class="intro exercise-prompt">${escapeText(prompt)}</p>
       <div class="lesson-grid exercise-grid">
         <section class="panel" aria-labelledby="editor-title">
           <h2 id="editor-title"><label for="python-code">Your Python code</label></h2>
@@ -142,7 +185,7 @@ function showExercise() {
         </section>
         <section class="panel" aria-labelledby="expected-title">
           <h2 id="expected-title">Expected output</h2>
-          <pre>${expected}</pre>
+          <pre>${escapeText(expected)}</pre>
           <h2 class="output-title">Your output</h2>
           <pre id="exercise-output" class="output empty">No output yet</pre>
           <p id="run-status" class="run-status" role="status"></p>
@@ -229,13 +272,13 @@ function showExercise() {
     worker.postMessage(editor.value);
   }
 
-  editor.value = draft;
-  editor.addEventListener('input', () => { draft = editor.value; });
+  editor.value = drafts.get(path) ?? starter;
+  editor.addEventListener('input', () => { drafts.set(path, editor.value); });
   run.addEventListener('click', startRun);
   reset.addEventListener('click', () => {
     stopRun();
-    draft = starter;
-    editor.value = draft;
+    drafts.delete(path);
+    editor.value = starter;
     showResult('');
     editor.focus();
   });
@@ -249,9 +292,14 @@ function route(moveFocus = false) {
   const pages = {
     [home]: [showHome, home, 'Labs'],
     [lab]: [showLab, home, 'Lab 2'],
-    [lesson]: [showLesson, lab, 'For loops'],
-    [exercise]: [showExercise, lesson, 'Do it yourself'],
   };
+  for (const subject of subjects) {
+    const example = lessonPath(subject);
+    pages[example] = [example === lesson ? showLesson : () => showExample(subject), lab, subject.title];
+    subject.exercises.forEach((item, index) => {
+      pages[practicePath(subject, index)] = [() => showExercise(subject, index), example, item.title];
+    });
+  }
   const page = Object.hasOwn(pages, path) ? pages[path] : null;
   back.href = page ? page[1] : home;
   back.textContent = path === home ? 'Labs' : 'Back';
