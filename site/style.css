@@ -249,3 +249,11 @@ pre { margin: 0; padding: 12px; border-radius: 12px; background: #0f1019; overfl
 .example-output { white-space: pre-wrap; overflow-wrap: anywhere; }
 .sample-files { margin-top: 12px; color: var(--muted); }
 .sample-files summary { cursor: pointer; }
+
+.lab-bubbles:has(.lab-bubble:nth-child(3)) .lab-bubble:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 12px) / 2);
+  background: radial-gradient(circle at 34% 23%, #ffe7f6, #f1bbd7 60%, #ce8faf);
+  border-color: #ffe0f1;
+}

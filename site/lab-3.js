@@ -1,7 +1,3 @@
-function labExercise(title, prompt, starter, check, expected, files) {
-  return { title, prompt, starter, check, expected, files };
-}
-
 const lab3Subjects = [
   {
     id: 'sequences', title: 'Warm-up · Sequences and dictionaries', heading: 'Find the edge of a sequence.',
@@ -70,8 +66,8 @@ const lab3Subjects = [
       fields: [['Numbers', '2, 5, -3, 7'], ['Offsets (blank uses 1, 2, 3)', '']],
       code: 'def addition_table(numbers, offsets=(1, 2, 3)):\n    table = []\n    for offset in offsets:\n        row = []\n        for number in numbers:\n            row.append(number + offset)\n        table.append(row)\n    return table',
       run([numbersText, offsetsText]) {
-        const numbers = lab3List(numbersText);
-        const offsets = offsetsText ? lab3List(offsetsText) : [1, 2, 3];
+        const numbers = parseIntegerList(numbersText);
+        const offsets = offsetsText ? parseIntegerList(offsetsText) : [1, 2, 3];
         const table = offsets.map((offset) => numbers.map((n) => n + offset));
         return {
           call: `addition_table(${listText(numbers)}${offsetsText ? `, ${listText(offsets)}` : ''})`,
@@ -158,19 +154,6 @@ const lab3Subjects = [
     ],
   },
 ];
-
-function listText(items) {
-  return `[${items.map((item) => Array.isArray(item) ? listText(item) : item).join(', ')}]`;
-}
-
-function lab3List(text) {
-  if (!text) return [];
-  const tokens = text.split(',').map((token) => token.trim());
-  if (tokens.length > 12 || tokens.some((token) => !/^[+-]?\d{1,6}$/.test(token))) {
-    throw Error('Enter up to 12 comma-separated whole numbers with at most six digits each.');
-  }
-  return tokens.map(Number);
-}
 
 function pythonString(value) {
   return "'" + value.replaceAll('\\', '\\\\').replaceAll("'", "\\'") + "'";

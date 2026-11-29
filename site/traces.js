@@ -128,3 +128,20 @@ function summarizeTrace(steps) {
   if (steps.length <= 7) return steps;
   return [...steps.slice(0, 4), ['Intermediate steps', `${steps.length - 6} steps omitted`], ...steps.slice(-2)];
 }
+
+function labExercise(title, prompt, starter, check, expected, files) {
+  return { title, prompt, starter, check, expected, files };
+}
+
+function listText(items) {
+  return `[${items.map((item) => Array.isArray(item) ? listText(item) : item).join(', ')}]`;
+}
+
+function parseIntegerList(text) {
+  if (!text) return [];
+  const tokens = text.split(',').map((token) => token.trim());
+  if (tokens.length > 12 || tokens.some((token) => !/^[+-]?\d{1,6}$/.test(token))) {
+    throw Error('Enter up to 12 comma-separated whole numbers with at most six digits each.');
+  }
+  return tokens.map(Number);
+}

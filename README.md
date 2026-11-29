@@ -22,9 +22,14 @@ The visual examples run offline. The practice page uses Pyodide and needs an int
 
 Open **Sequences and data** for animated examples and runnable exercises covering the warm-up, integer ranges, addition tables, text analysis, and the CSV/date bonus. Browser exercises use small sample texts and files. Use the course templates and supplied corpus for the full author comparison, and the local Matplotlib script for the final charts.
 
+## Teach with Lab 4
+
+Open **Loops and number bases** to trace list mutation, indexed selections, exact fraction conversion, radix long division, and table transposition. Practice pages cover the handout functions, including the bonus. The browser checks sample cases. Use the course template for the lab submission.
+
 ## Project structure
 
 - `site/lab-2.js` holds the examples, exercises, and sample checks.
 - `site/lab-3.js` holds Lab 3 examples, exercises, and sample files.
+- `site/lab-4.js` holds Lab 4 examples and exercises.
 - `site/app.js` renders the pages and manages navigation and drafts.
 - `site/python-worker.js` runs practice code in a browser worker.

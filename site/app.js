@@ -6,6 +6,8 @@ const labs = [
     intro: 'Explore the building blocks behind your first Python programs.', subjects },
   { number: '03', path: '#/lab-3', title: 'Sequences and data',
     intro: 'Work with ranges, nested lists, text files, and dates.', subjects: lab3Subjects },
+  { number: '04', path: '#/lab-4', title: 'Loops and number bases',
+    intro: 'Transform collections, convert fractions between number bases, and reshape tables.', subjects: lab4Subjects },
 ];
 const drafts = new Map();
 let leavePage = () => {};
