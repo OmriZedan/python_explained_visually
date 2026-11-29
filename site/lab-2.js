@@ -52,7 +52,7 @@ const subjects = [
     "concept": "A year divisible by 4 is a leap year. Century years must also be divisible by 400. The message then uses past, present, or future tense based on the current year.",
     "code": "year = 2100\nprint(year % 4 == 0)\nprint(year % 100 == 0)\nprint(year % 400 == 0)",
     "output": "True\nTrue\nFalse",
-    "model": "Trace 2100",
+    "model": "Trace the leap-year rule",
     "stages": [
       [
         "Divisible by 4?",
@@ -106,7 +106,7 @@ const subjects = [
     "concept": "Triangular numbers are running sums of 1, 2, 3, and so on. A while loop keeps adding rows while the total is below the target.",
     "code": "target = 8\nrow, total = 0, 0\nwhile total < target:\n    row += 1\n    total += row\n    print(total)",
     "output": "1\n3\n6\n10",
-    "model": "Rows added for target 8",
+    "model": "Watch the running total",
     "stages": [
       [
         "Add row 1",
@@ -214,7 +214,7 @@ const subjects = [
     "concept": "Approximate e by summing 1/n! starting at n = 0. Stop at the first partial sum whose next term is at most half the requested precision. You can get the next term by dividing the current one by the next index.",
     "code": "term, total = 1, 1\nfor n in range(1, 4):\n    term /= n\n    total += term\n    print(round(total, 6))",
     "output": "2.0\n2.5\n2.666667",
-    "model": "Track the next term for precision 0.1",
+    "model": "Track the next term",
     "stages": [
       [
         "After adding 1/2!",

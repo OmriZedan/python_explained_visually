@@ -53,6 +53,7 @@ function showLab() {
 
 function showExample(subject) {
   const playable = subject.id === 'warm-up';
+  const trace = exampleTraces[subject.id];
   app.innerHTML = `
     <section>
       <p class="eyebrow">Lab 02 / ${subject.title}</p>
@@ -63,9 +64,11 @@ function showExample(subject) {
           <h2 id="example-code">Python code</h2>
           <pre><code>${playable
             ? 'def is_odd(n):\n<span class="trace-line">    return <span id="trace-modulo">n % 2</span> == 1</span>\n\n<span id="trace-call" class="trace-line">print(is_odd(5))</span>'
-            : escapeText(subject.code)}</code></pre>
+            : trace
+              ? `${escapeText(trace.code)}\n\n<span id="trace-call" class="trace-line"></span>`
+              : escapeText(subject.code)}</code></pre>
           <h2 class="output-title">Console output</h2>
-          <pre>${playable ? '<span id="trace-output" class="empty">Waiting for Play</span>' : escapeText(subject.output)}</pre>
+          <pre>${(playable || trace) ? '<span id="trace-output" class="empty">Waiting for Play</span>' : escapeText(subject.output)}</pre>
         </section>
         <section class="panel" aria-labelledby="mental-model">
           <h2 id="mental-model">${subject.model}</h2>
@@ -85,16 +88,31 @@ function showExample(subject) {
                 <p id="trace-status" class="run-status" role="status">Enter any whole number, including zero or a negative number.</p>
               </div>
             </form>` : `
-            <ol class="model-stages">
-              ${subject.stages.map(([label, value]) => `
-                <li><span>${label}</span><code>${escapeText(value)}</code></li>
-              `).join('')}
-            </ol>`}
+            <form class="trace-form">
+              <div class="trace-fields">
+                ${trace.fields.map(([label, value, options], index) => `
+                  <label for="trace-field-${index}">${label}</label>
+                  ${Array.isArray(options)
+                    ? `<select id="trace-field-${index}">
+                        <option value="">Omitted (uses other)</option>
+                        ${options.map((option) => `<option>${option}</option>`).join('')}
+                      </select>`
+                    : `<input id="trace-field-${index}" value="${value}" placeholder="${options ?? ''}"
+                           autocomplete="off" spellcheck="false" maxlength="32">`}
+                `).join('')}
+              </div>
+              <ol class="model-stages trace-stages" id="trace-steps" aria-label="Calculation steps"></ol>
+              <div class="controls trace-controls">
+                <button class="primary-button" type="submit">Play</button>
+                <p id="trace-status" class="run-status" role="status"></p>
+              </div>
+            </form>`}
         </section>
       </div>
       <a class="practice-link" href="${practicePath(subject)}">Do it yourself</a>
     </section>`;
   if (playable) bindOddTrace();
+  else bindExampleTrace(trace);
 }
 
 function bindOddTrace() {
@@ -179,6 +197,77 @@ function bindOddTrace() {
   });
   input.addEventListener('input', reset);
   leavePage = cancel;
+}
+
+function bindExampleTrace(trace) {
+  const form = app.querySelector('.trace-form');
+  const fields = [...form.querySelectorAll('input, select')];
+  const steps = app.querySelector('#trace-steps');
+  const status = app.querySelector('#trace-status');
+  const output = app.querySelector('#trace-output');
+  const call = app.querySelector('#trace-call');
+  let timer;
+
+  function reset() {
+    clearTimeout(timer);
+    steps.replaceChildren();
+    call.textContent = '';
+    call.classList.remove('trace-highlight');
+    output.textContent = 'Waiting for Play';
+    output.classList.add('empty');
+    status.textContent = '';
+    status.removeAttribute('data-tone');
+  }
+
+  form.addEventListener('input', reset);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    reset();
+    let result;
+    try {
+      result = trace.run(fields.map((field) => field.value.trim()));
+    } catch (error) {
+      status.dataset.tone = 'error';
+      status.textContent = error.message;
+      return;
+    }
+
+    const expression = trace.rounded ? `round(${result.call}, 6)` : result.call;
+    call.textContent = trace.format ? `print(f"{${expression}:${trace.format}}")` : `print(${expression})`;
+    call.classList.add('trace-highlight');
+    output.textContent = 'Running…';
+    status.textContent = 'Tracing the function call…';
+
+    const resultLabel = trace.rounded ? 'Rounded output' : trace.format ? 'Formatted output' : 'Return value';
+    const queue = [...result.steps, [resultLabel, result.output]];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function reveal(index) {
+      const [label, detail] = queue[index];
+      const row = document.createElement('li');
+      const title = document.createElement('span');
+      const value = document.createElement('code');
+      title.textContent = label;
+      value.textContent = detail;
+      row.append(title, value);
+      row.className = 'trace-revealed';
+      steps.append(row);
+      const finished = index === queue.length - 1;
+      row.classList.toggle('trace-final', finished);
+      if (finished) {
+        output.textContent = result.output;
+        output.classList.remove('empty');
+        call.classList.remove('trace-highlight');
+        status.textContent = `Result: ${result.output}`;
+      } else if (reducedMotion) {
+        reveal(index + 1);
+      } else {
+        timer = setTimeout(() => reveal(index + 1), 310);
+      }
+    }
+    if (reducedMotion) reveal(0);
+    else timer = setTimeout(() => reveal(0), 250);
+  });
+  leavePage = () => clearTimeout(timer);
 }
 
 function showExercise(subject, index) {

@@ -216,3 +216,24 @@ pre { margin: 0; padding: 12px; border-radius: 12px; background: #0f1019; overfl
 @media (prefers-reduced-motion: reduce) {
   .trace-revealed code { animation: none; }
 }
+
+.trace-fields {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.trace-fields :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid #7467a3;
+  border-radius: 8px;
+  background: #10111b;
+  color: #f5f5fa;
+  font: 1rem var(--mono);
+}
+#trace-steps .trace-revealed:last-child { border-color: #a497dc; }
+#trace-steps .trace-revealed:not(.trace-final) code { color: #d8ccff; }
+#trace-steps .trace-final:last-child { border-color: var(--accent); }
