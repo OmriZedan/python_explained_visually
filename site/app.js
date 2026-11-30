@@ -299,6 +299,7 @@ function showExercise(lab, subject, index) {
   }).join('\n') : target;
   const checks = dynamicYear ? `${check}\nprint(leap_year_user_message(${year}))` : check;
   const path = practicePath(lab, subject, index);
+  const solution = exerciseSolutions[`${Number(lab.number)}/${subject.id}`][index];
   app.innerHTML = `
     <section>
       <p class="eyebrow">Lab ${lab.number} / ${subject.title} / Practice</p>
@@ -323,9 +324,14 @@ function showExercise(lab, subject, index) {
         <section class="panel" aria-labelledby="editor-title">
           <h2 id="editor-title"><label for="python-code">Your Python code</label></h2>
           <textarea id="python-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="10000"></textarea>
-          <div class="controls">
+          <div id="worked-solution" class="worked-solution" hidden>
+            <p class="exercise-note">Hover over or focus a highlighted line to see why it works.</p>
+            <pre id="solution-code" aria-label="Worked Python solution"></pre>
+          </div>
+          <div class="controls exercise-controls">
             <button id="run-code" class="primary-button" type="button">Run code</button>
             <button id="reset-code" type="button">Reset code</button>
+            <button id="show-solution" type="button" aria-controls="worked-solution" aria-expanded="false">Show me how</button>
           </div>
         </section>
         <section class="panel" aria-labelledby="expected-title">
@@ -336,13 +342,19 @@ function showExercise(lab, subject, index) {
           <p id="run-status" class="run-status" role="status"></p>
         </section>
       </div>
-    </section>`;
+    </section>
+    <div id="solution-note" class="solution-note" role="tooltip" hidden></div>`;
 
   const editor = app.querySelector('#python-code');
   const run = app.querySelector('#run-code');
   const reset = app.querySelector('#reset-code');
   const output = app.querySelector('#exercise-output');
   const status = app.querySelector('#run-status');
+  const reveal = app.querySelector('#show-solution');
+  const worked = app.querySelector('#worked-solution');
+  const heading = app.querySelector('#editor-title');
+  const notes = bindSolutionNotes(solution);
+  let showingSolution = false;
   let worker;
   let timeout;
 
@@ -392,7 +404,7 @@ function showExercise(lab, subject, index) {
       if (worker !== activeWorker) return;
       if (data.type === 'ready') {
         clearTimeout(timeout);
-        showResult('Running your code…');
+        showResult(showingSolution ? 'Running the worked solution…' : 'Running your code…');
         timeout = setTimeout(() => {
           stopRun();
           showResult('The run took too long. Check your loops and try again.', '', 'error');
@@ -414,7 +426,7 @@ function showExercise(lab, subject, index) {
         showResult(message, [data.stdout, data.stderr].filter(Boolean).join('\n'));
       }
     };
-    worker.postMessage({ code: editor.value, checks, inputs, files });
+    worker.postMessage({ code: showingSolution ? solution.code : editor.value, checks, inputs, files });
   }
 
   editor.value = drafts.get(path) ?? starter;
@@ -427,7 +439,94 @@ function showExercise(lab, subject, index) {
     showResult('');
     editor.focus();
   });
-  leavePage = stopRun;
+  reveal.addEventListener('click', () => {
+    stopRun();
+    notes.close();
+    showResult('');
+    showingSolution = !showingSolution;
+    editor.hidden = showingSolution;
+    reset.hidden = showingSolution;
+    worked.hidden = !showingSolution;
+    heading.innerHTML = showingSolution ? 'Worked solution' : '<label for="python-code">Your Python code</label>';
+    reveal.textContent = showingSolution ? 'Back to my code' : 'Show me how';
+    reveal.setAttribute('aria-expanded', String(showingSolution));
+  });
+  leavePage = () => {
+    stopRun();
+    notes.dispose();
+  };
+}
+
+function bindSolutionNotes({ code, notes }) {
+  const listing = app.querySelector('#solution-code');
+  const note = app.querySelector('#solution-note');
+  const descriptions = new Map(notes);
+  let active;
+  let hideTimer;
+
+  function close() {
+    clearTimeout(hideTimer);
+    note.hidden = true;
+    active = undefined;
+  }
+
+  function scheduleClose() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(close, 180);
+  }
+
+  function open(line, description) {
+    clearTimeout(hideTimer);
+    active = line;
+    note.textContent = description;
+    note.hidden = false;
+    const anchor = line.getBoundingClientRect();
+    const box = note.getBoundingClientRect();
+    note.style.left = `${Math.max(12, Math.min(anchor.left + 18, document.documentElement.clientWidth - box.width - 12))}px`;
+    const below = anchor.bottom + 6;
+    note.style.top = `${below + box.height + 12 <= window.innerHeight ? below : Math.max(12, anchor.top - box.height - 6)}px`;
+  }
+
+  code.split('\n').forEach((text, index) => {
+    const description = descriptions.get(index + 1);
+    const line = document.createElement(description ? 'button' : 'span');
+    line.textContent = text || ' ';
+    if (description) {
+      line.type = 'button';
+      line.className = 'annotated-line';
+      // A persistent description works even before the floating note is shown.
+      const accessible = document.createElement('span');
+      accessible.hidden = true;
+      accessible.id = `solution-description-${index}`;
+      accessible.textContent = description;
+      listing.after(accessible);
+      line.setAttribute('aria-describedby', accessible.id);
+      line.addEventListener('pointerenter', () => open(line, description));
+      line.addEventListener('pointerleave', scheduleClose);
+      line.addEventListener('focus', () => open(line, description));
+      line.addEventListener('blur', scheduleClose);
+      line.addEventListener('click', () => open(line, description));
+    }
+    listing.append(line, '\n');
+  });
+
+  const onEscape = (event) => {
+    if (event.key === 'Escape' && active) close();
+  };
+  note.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+  note.addEventListener('pointerleave', scheduleClose);
+  window.addEventListener('keydown', onEscape);
+  window.addEventListener('scroll', close, true);
+  window.addEventListener('resize', close);
+  return {
+    close,
+    dispose() {
+      close();
+      window.removeEventListener('keydown', onEscape);
+      window.removeEventListener('scroll', close, true);
+      window.removeEventListener('resize', close);
+    },
+  };
 }
 
 function route(moveFocus = false) {
