@@ -312,3 +312,23 @@ pre { margin: 0; padding: 12px; border-radius: 12px; background: #0f1019; overfl
 @media (prefers-reduced-motion: reduce) {
   .worked-solution { animation: none; }
 }
+
+.code-panel-heading, .code-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.code-panel-heading { justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+.code-panel-heading h2 { margin: 0; }
+.code-copy { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+#copy-status { color: var(--muted); font-size: .875rem; }
+#copy-code {
+  padding: 4px 11px;
+  border: 1px solid #786aa2;
+  border-radius: 20px;
+  background: transparent;
+  color: #e0d7ff;
+  font-size: .875rem;
+  cursor: pointer;
+}
+#copy-code:hover { border-color: var(--accent); }

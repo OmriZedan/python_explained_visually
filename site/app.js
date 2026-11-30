@@ -322,7 +322,13 @@ function showExercise(lab, subject, index) {
       </details>` : ''}
       <div class="lesson-grid exercise-grid">
         <section class="panel" aria-labelledby="editor-title">
-          <h2 id="editor-title"><label for="python-code">Your Python code</label></h2>
+          <div class="code-panel-heading">
+            <h2 id="editor-title"><label for="python-code">Your Python code</label></h2>
+            <div class="code-copy">
+              <span id="copy-status" role="status"></span>
+              <button id="copy-code" type="button">Copy code</button>
+            </div>
+          </div>
           <textarea id="python-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="10000"></textarea>
           <div id="worked-solution" class="worked-solution" hidden>
             <p class="exercise-note">Hover over or focus a highlighted line to see why it works.</p>
@@ -353,8 +359,11 @@ function showExercise(lab, subject, index) {
   const reveal = app.querySelector('#show-solution');
   const worked = app.querySelector('#worked-solution');
   const heading = app.querySelector('#editor-title');
+  const copy = app.querySelector('#copy-code');
+  const copyStatus = app.querySelector('#copy-status');
   const notes = bindSolutionNotes(solution);
   let showingSolution = false;
+  let copyRequest = 0;
   let worker;
   let timeout;
 
@@ -431,6 +440,19 @@ function showExercise(lab, subject, index) {
 
   editor.value = drafts.get(path) ?? starter;
   editor.addEventListener('input', () => { drafts.set(path, editor.value); });
+  copy.addEventListener('click', async () => {
+    const request = ++copyRequest;
+    const source = showingSolution ? solution.code : editor.value;
+    copyStatus.textContent = '';
+    let message;
+    try {
+      await navigator.clipboard.writeText(source);
+      message = 'Copied!';
+    } catch {
+      message = 'Could not copy. Select the code to copy it.';
+    }
+    if (request === copyRequest) copyStatus.textContent = message;
+  });
   run.addEventListener('click', startRun);
   reset.addEventListener('click', () => {
     stopRun();
@@ -444,6 +466,8 @@ function showExercise(lab, subject, index) {
     notes.close();
     showResult('');
     showingSolution = !showingSolution;
+    copyRequest += 1;
+    copyStatus.textContent = '';
     editor.hidden = showingSolution;
     reset.hidden = showingSolution;
     worked.hidden = !showingSolution;
