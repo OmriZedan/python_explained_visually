@@ -112,12 +112,12 @@ function showExample(lab, subject) {
   const trace = subject.trace ?? exampleTraces[subject.id];
   app.innerHTML = `
     <section>
-      <p class="eyebrow">Lab ${lab.number} / ${subject.title}</p>
-      <h1 class="page-title">${subject.heading}</h1>
-      <div class="localized-description">
-        <p id="localized-description" class="intro" aria-live="polite"></p>
+      <div class="localized-heading">
+        <p class="eyebrow">Lab ${lab.number} / ${subject.title}</p>
         <button id="description-language" class="language-button" type="button" aria-controls="localized-description"></button>
       </div>
+      <h1 class="page-title">${subject.heading}</h1>
+      <p id="localized-description" class="intro" aria-live="polite"></p>
       <div class="lesson-grid">
         <section class="panel" aria-labelledby="example-code">
           <h2 id="example-code">Python code</h2>
@@ -348,7 +348,10 @@ function showExercise(lab, subject, index) {
   const solution = exerciseSolutions[`${Number(lab.number)}/${subject.id}`][index];
   app.innerHTML = `
     <section>
-      <p class="eyebrow">Lab ${lab.number} / ${subject.title} / Practice</p>
+      <div class="localized-heading">
+        <p class="eyebrow">Lab ${lab.number} / ${subject.title} / Practice</p>
+        <button id="description-language" class="language-button" type="button" aria-controls="localized-description"></button>
+      </div>
       <h1 class="page-title">Do it yourself.</h1>
       <div class="practice-nav">
         <a class="practice-link" href="${lessonPath(lab, subject)}">Back to example</a>
@@ -359,10 +362,7 @@ function showExercise(lab, subject, index) {
         </nav>
       </div>
       <h2 class="exercise-title">${title}</h2>
-      <div class="localized-description">
-        <p id="localized-description" class="intro exercise-prompt" aria-live="polite"></p>
-        <button id="description-language" class="language-button" type="button" aria-controls="localized-description"></button>
-      </div>
+      <p id="localized-description" class="intro exercise-prompt" aria-live="polite"></p>
       ${checks ? '<p id="localized-check-note" class="exercise-note"></p>' : ''}
       ${files ? `<details class="sample-files">
         <summary>View sample files</summary>

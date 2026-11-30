@@ -352,14 +352,16 @@ pre { margin: 0; padding: 12px; border-radius: 12px; background: #0f1019; overfl
 }
 #solution-note-language:hover { border-color: var(--accent); }
 
-.localized-description {
+.localized-heading {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  align-items: baseline;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
-.localized-description p[dir="rtl"], #localized-check-note[dir="rtl"] { text-align: right; }
-.localized-description code { unicode-bidi: isolate; }
+.localized-heading .eyebrow { margin: 0; }
+#localized-description[dir="rtl"], #localized-check-note[dir="rtl"] { text-align: right; }
+#localized-description code { unicode-bidi: isolate; }
 .language-button {
   padding: 4px 12px;
   border: 1px solid #a497dc;
