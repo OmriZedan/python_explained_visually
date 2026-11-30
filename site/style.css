@@ -351,3 +351,21 @@ pre { margin: 0; padding: 12px; border-radius: 12px; background: #0f1019; overfl
   cursor: pointer;
 }
 #solution-note-language:hover { border-color: var(--accent); }
+
+.localized-description {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: baseline;
+}
+.localized-description p[dir="rtl"], #localized-check-note[dir="rtl"] { text-align: right; }
+.localized-description code { unicode-bidi: isolate; }
+.language-button {
+  padding: 4px 12px;
+  border: 1px solid #a497dc;
+  border-radius: 20px;
+  background: transparent;
+  color: #e0d7ff;
+  cursor: pointer;
+}
+.language-button:hover { border-color: var(--accent); }

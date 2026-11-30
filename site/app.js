@@ -15,6 +15,7 @@ const labs = [
 ];
 const drafts = new Map();
 let hintLanguage = 'en';
+let descriptionLanguage = 'en';
 let leavePage = () => {};
 
 function lessonPath(lab, subject) {
@@ -28,6 +29,46 @@ function practicePath(lab, subject, index = 0) {
 
 function escapeText(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+function setLocalizedText(element, language, text) {
+  element.lang = language;
+  element.dir = language === 'he' ? 'rtl' : 'ltr';
+  element.replaceChildren();
+  text.split('`').forEach((part, index) => {
+    if (index % 2 === 0) {
+      element.append(part);
+    } else {
+      const code = document.createElement('code');
+      code.dir = 'ltr';
+      code.textContent = part;
+      element.append(code);
+    }
+  });
+}
+
+function bindDescription(lab, subject, index, english) {
+  const description = app.querySelector('#localized-description');
+  const button = app.querySelector('#description-language');
+  const status = app.querySelector('#localized-check-note');
+  const hebrew = hebrewDescriptions[`${Number(lab.number)}/${subject.id}`][index];
+
+  function render() {
+    const inHebrew = descriptionLanguage === 'he';
+    setLocalizedText(description, descriptionLanguage, inHebrew ? hebrew : english);
+    if (status) setLocalizedText(status, descriptionLanguage, inHebrew
+      ? 'לחיצה על Run code קוראת לפונקציה שלכם עם קלט לדוגמה ומציגה את הערכים שהיא מחזירה.'
+      : 'Run code calls your function with sample inputs and displays its return values.');
+    button.textContent = inHebrew ? 'English' : 'עברית';
+    button.lang = inHebrew ? 'en' : 'he';
+    button.setAttribute('aria-label', inHebrew ? 'Show description in English' : 'הצגת התיאור בעברית');
+  }
+
+  render();
+  button.addEventListener('click', () => {
+    descriptionLanguage = descriptionLanguage === 'he' ? 'en' : 'he';
+    render();
+  });
 }
 
 function showHome() {
@@ -73,7 +114,10 @@ function showExample(lab, subject) {
     <section>
       <p class="eyebrow">Lab ${lab.number} / ${subject.title}</p>
       <h1 class="page-title">${subject.heading}</h1>
-      <p class="intro">${subject.concept}</p>
+      <div class="localized-description">
+        <p id="localized-description" class="intro" aria-live="polite"></p>
+        <button id="description-language" class="language-button" type="button" aria-controls="localized-description"></button>
+      </div>
       <div class="lesson-grid">
         <section class="panel" aria-labelledby="example-code">
           <h2 id="example-code">Python code</h2>
@@ -126,6 +170,7 @@ function showExample(lab, subject) {
       </div>
       <a class="practice-link" href="${practicePath(lab, subject)}">Do it yourself</a>
     </section>`;
+  bindDescription(lab, subject, 0, subject.concept);
   if (playable) bindOddTrace();
   else bindExampleTrace(trace);
 }
@@ -314,8 +359,11 @@ function showExercise(lab, subject, index) {
         </nav>
       </div>
       <h2 class="exercise-title">${title}</h2>
-      <p class="intro exercise-prompt">${escapeText(prompt)}</p>
-      ${checks ? '<p class="exercise-note">Run code calls your function with sample inputs and displays its return values.</p>' : ''}
+      <div class="localized-description">
+        <p id="localized-description" class="intro exercise-prompt" aria-live="polite"></p>
+        <button id="description-language" class="language-button" type="button" aria-controls="localized-description"></button>
+      </div>
+      ${checks ? '<p id="localized-check-note" class="exercise-note"></p>' : ''}
       ${files ? `<details class="sample-files">
         <summary>View sample files</summary>
         ${Object.entries(files).map(([name, contents]) =>
@@ -355,6 +403,7 @@ function showExercise(lab, subject, index) {
       <button id="solution-note-language" type="button"></button>
     </div>`;
 
+  bindDescription(lab, subject, index + 1, prompt);
   const editor = app.querySelector('#python-code');
   const run = app.querySelector('#run-code');
   const reset = app.querySelector('#reset-code');
@@ -511,19 +560,7 @@ function bindSolutionNotes({ code, notes }) {
   function renderHint() {
     const { line, translation } = active;
     const hebrew = hintLanguage === 'he';
-    noteText.lang = hintLanguage;
-    noteText.dir = hebrew ? 'rtl' : 'ltr';
-    noteText.replaceChildren();
-    translation[hintLanguage].split('`').forEach((part, index) => {
-      if (index % 2 === 0) {
-        noteText.append(part);
-      } else {
-        const codePart = document.createElement('code');
-        codePart.dir = 'ltr';
-        codePart.textContent = part;
-        noteText.append(codePart);
-      }
-    });
+    setLocalizedText(noteText, hintLanguage, translation[hintLanguage]);
     languageButton.textContent = hebrew ? 'English' : 'עברית';
     languageButton.lang = hebrew ? 'en' : 'he';
     languageButton.setAttribute('aria-label', hebrew ? 'Show hint in English' : 'הצגת הרמז בעברית');
