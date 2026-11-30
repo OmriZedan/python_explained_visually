@@ -4,7 +4,7 @@ A desktop-first teaching aid. Lab 2 follows the handout’s warm-up, leap years,
 
 ## Run locally
 
-From the repository root, use the command for your operating system. Python 3 is required.
+From the repository root, start the app with the `serve.py` launcher to see the startup banner and app link. Python 3 is required.
 
 **macOS and Linux**
 
@@ -17,6 +17,8 @@ python3 serve.py
 ```powershell
 py -3 serve.py
 ```
+
+If you already started the app with `python3 -m http.server`, press Ctrl+C in that terminal before running the launcher so port 8000 is free.
 
 Click the link in the startup banner or open [localhost:8000/#/](http://localhost:8000/#/) in your browser. Press Ctrl+C in the terminal to stop the server.
 
