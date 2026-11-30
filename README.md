@@ -22,6 +22,10 @@ If you already started the app with `python3 -m http.server`, press Ctrl+C in th
 
 Click the link in the startup banner or open [localhost:8000/#/](http://localhost:8000/#/) in your browser. Press Ctrl+C in the terminal to stop the server.
 
+## Update from Git
+
+With `serve.py` running, click **Git pull** in the app header. The current branch needs a configured upstream. Updates are fast-forward only. After success, the app tries to close its tab. If the browser keeps it open, close it manually or refresh to load the update. Restart `serve.py` if the update changes the launcher itself.
+
 ## Teach with Lab 2
 
 Open a topic to see a worked example. Select **Do it yourself** to practice the corresponding handout tasks, or **Back to example** to review. The runner calls student functions with sample inputs and displays the returned values. For the leap-year script, the browser supplies sample inputs and runs the script with its helper in one editor. The handout assignment uses separate `lab2.py` and `leap.py` files.

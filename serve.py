@@ -3,14 +3,19 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import os
+import subprocess
 import sys
+from threading import Lock
 
 
 HOST = "127.0.0.1"
 PORT = 8000
 URL = f"http://localhost:{PORT}/#/"
-SITE = Path(__file__).resolve().parent / "site"
+PROJECT = Path(__file__).resolve().parent
+SITE = PROJECT / "site"
+PULL_LOCK = Lock()
 
 BANNER = r"""
   ____        _   _                   _
@@ -21,6 +26,63 @@ BANNER = r"""
         |___/
          E X P L A I N E D   V I S U A L L Y
 """
+
+
+class AppHandler(SimpleHTTPRequestHandler):
+    def do_POST(self):
+        if self.path != "/api/git-pull":
+            self.send_error(404)
+            return
+
+        # Reject cross-origin requests and requests using a non-loopback hostname.
+        host = self.headers.get("Host")
+        if (host not in {f"localhost:{PORT}", f"{HOST}:{PORT}"}
+                or self.headers.get("Origin") != f"http://{host}"
+                or self.headers.get("X-App-Action") != "git-pull"):
+            self.reply(403, "Open the app directly from the local startup link.")
+            return
+
+        if not PULL_LOCK.acquire(blocking=False):
+            self.reply(409, "A Git pull is already running.")
+            return
+        try:
+            self.pull()
+        finally:
+            PULL_LOCK.release()
+
+    def pull(self):
+        options = {
+            "cwd": PROJECT,
+            "capture_output": True,
+            "env": {**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+        }
+        try:
+            upstream = subprocess.run(
+                ["git", "rev-parse", "--verify", "@{upstream}"], timeout=5, **options,
+            )
+            if upstream.returncode:
+                self.reply(409, "This branch has no Git upstream. Configure one in Git first.")
+                return
+            result = subprocess.run(["git", "pull", "--ff-only"], timeout=60, **options)
+            if result.returncode:
+                self.reply(409, "Git could not fast-forward this branch. Check the remote and local changes in your terminal.")
+                return
+        except FileNotFoundError:
+            self.reply(503, "Git could not be found. Check that Git is installed.")
+            return
+        except subprocess.TimeoutExpired:
+            self.reply(504, "Git timed out. Check the repository in your terminal before retrying.")
+            return
+        self.reply(200, "Git pull finished. You can close this tab or reload to use the latest version.")
+
+    def reply(self, status, message):
+        body = json.dumps({"message": message}).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
 
 def print_banner():
@@ -34,7 +96,7 @@ def print_banner():
 
 
 def main():
-    handler = partial(SimpleHTTPRequestHandler, directory=str(SITE))
+    handler = partial(AppHandler, directory=str(SITE))
     with ThreadingHTTPServer((HOST, PORT), handler) as server:
         print_banner()
         try:

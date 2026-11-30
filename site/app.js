@@ -677,5 +677,30 @@ function route(moveFocus = false) {
   }
 }
 
+const pullButton = document.querySelector('#git-pull');
+const pullStatus = document.querySelector('#git-pull-status');
+
+pullButton.addEventListener('click', async () => {
+  pullButton.disabled = true;
+  pullStatus.textContent = 'Pulling from Git…';
+  try {
+    const response = await fetch('/api/git-pull', {
+      method: 'POST',
+      headers: { 'X-App-Action': 'git-pull' },
+    });
+    if (response.status === 501) {
+      pullStatus.textContent = 'Start the app with serve.py to use Git pull.';
+      return;
+    }
+    const { message } = await response.json();
+    pullStatus.textContent = message;
+    if (response.ok) window.close();
+  } catch {
+    pullStatus.textContent = 'Could not reach the local update service. Check that serve.py is running.';
+  } finally {
+    pullButton.disabled = false;
+  }
+});
+
 window.addEventListener('hashchange', () => route(true));
 route();

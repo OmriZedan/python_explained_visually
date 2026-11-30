@@ -20,8 +20,12 @@
 <body>
   <header class="site-header">
     <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">{ }</span> Python Explained Visually</a>
-    <nav aria-label="Page navigation"><a id="back" href="#/">Back</a></nav>
+    <nav class="header-actions" aria-label="Page navigation">
+      <button id="git-pull" class="language-button" type="button">Git pull</button>
+      <a id="back" href="#/">Back</a>
+    </nav>
   </header>
+  <p id="git-pull-status" class="git-pull-status" role="status"></p>
   <main id="app" tabindex="-1"></main>
   <noscript>Enable JavaScript to open the labs and run the interactive lessons.</noscript>
 </body>
