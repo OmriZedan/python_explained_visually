@@ -680,21 +680,68 @@ function route(moveFocus = false) {
 const pullButton = document.querySelector('#git-pull');
 const pullStatus = document.querySelector('#git-pull-status');
 
+const updateDot = pullButton.querySelector('.git-update-dot');
+let updateCheckRunning = false;
+let updateCheckVersion = 0;
+
+function showGitUpdates(behind) {
+  updateDot.hidden = behind === 0;
+  if (behind > 0) {
+    const label = `${behind} new ${behind === 1 ? 'commit' : 'commits'} on the upstream branch`;
+    pullButton.title = label;
+    pullButton.setAttribute('aria-label', `Git pull · ${label}`);
+  } else {
+    pullButton.removeAttribute('title');
+    pullButton.removeAttribute('aria-label');
+  }
+}
+
+function requestGit(path) {
+  return fetch(path, {
+    method: 'POST',
+    mode: 'same-origin',
+    headers: { 'X-App-Action': 'git-pull' },
+  });
+}
+
+async function checkGitUpdates() {
+  if (document.hidden || pullButton.disabled || updateCheckRunning) return;
+  updateCheckRunning = true;
+  const version = updateCheckVersion;
+  try {
+    const response = await requestGit('/api/git-status');
+    if (response.ok) {
+      const { behind } = await response.json();
+      if (version === updateCheckVersion && Number.isInteger(behind) && behind >= 0) {
+        showGitUpdates(behind);
+      }
+    }
+  } catch {
+    // Keep the last confirmed result when the remote is temporarily unavailable.
+  } finally {
+    updateCheckRunning = false;
+  }
+}
+
+void checkGitUpdates();
+window.setInterval(checkGitUpdates, 120_000);
+
 pullButton.addEventListener('click', async () => {
+  updateCheckVersion += 1;
   pullButton.disabled = true;
   pullStatus.textContent = 'Pulling from Git…';
   try {
-    const response = await fetch('/api/git-pull', {
-      method: 'POST',
-      headers: { 'X-App-Action': 'git-pull' },
-    });
+    const response = await requestGit('/api/git-pull');
     if (response.status === 501) {
       pullStatus.textContent = 'Start the app with serve.py to use Git pull.';
       return;
     }
     const { message } = await response.json();
     pullStatus.textContent = message;
-    if (response.ok) window.close();
+    if (response.ok) {
+      showGitUpdates(0);
+      window.close();
+    }
   } catch {
     pullStatus.textContent = 'Could not reach the local update service. Check that serve.py is running.';
   } finally {

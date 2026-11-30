@@ -24,7 +24,7 @@ Click the link in the startup banner or open [localhost:8000/#/](http://localhos
 
 ## Update from Git
 
-With `serve.py` running, click **Git pull** in the app header. The current branch needs a configured upstream. Updates are fast-forward only. After success, the app tries to close its tab. If the browser keeps it open, close it manually or refresh to load the update. Restart `serve.py` if the update changes the launcher itself.
+With `serve.py` running, click **Git pull** in the app header. The current branch needs a configured upstream. A red dot appears when a background check finds commits on that upstream that are missing locally. The check runs when the page opens and about every two minutes while it is visible. Updates are fast-forward only. After success, the app tries to close its tab. If the browser keeps it open, close it manually or refresh to load the update. Restart `serve.py` if the update changes the launcher itself.
 
 ## Teach with Lab 2
 

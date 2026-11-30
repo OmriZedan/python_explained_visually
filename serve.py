@@ -30,7 +30,7 @@ BANNER = r"""
 
 class AppHandler(SimpleHTTPRequestHandler):
     def do_POST(self):
-        if self.path != "/api/git-pull":
+        if self.path not in {"/api/git-pull", "/api/git-status"}:
             self.send_error(404)
             return
 
@@ -43,14 +43,14 @@ class AppHandler(SimpleHTTPRequestHandler):
             return
 
         if not PULL_LOCK.acquire(blocking=False):
-            self.reply(409, "A Git pull is already running.")
+            self.reply(409, "Another Git operation is running. Try again in a moment.")
             return
         try:
-            self.pull()
+            self.update_status(pull=self.path == "/api/git-pull")
         finally:
             PULL_LOCK.release()
 
-    def pull(self):
+    def update_status(self, *, pull):
         options = {
             "cwd": PROJECT,
             "capture_output": True,
@@ -62,6 +62,9 @@ class AppHandler(SimpleHTTPRequestHandler):
             )
             if upstream.returncode:
                 self.reply(409, "This branch has no Git upstream. Configure one in Git first.")
+                return
+            if not pull:
+                self.check_remote(options)
                 return
             result = subprocess.run(["git", "pull", "--ff-only"], timeout=60, **options)
             if result.returncode:
@@ -75,8 +78,24 @@ class AppHandler(SimpleHTTPRequestHandler):
             return
         self.reply(200, "Git pull finished. You can close this tab or reload to use the latest version.")
 
-    def reply(self, status, message):
-        body = json.dumps({"message": message}).encode("utf-8")
+    def check_remote(self, options):
+        # Fetch checks the upstream without merging or changing checked-out files.
+        fetched = subprocess.run(
+            ["git", "fetch", "--no-recurse-submodules"], timeout=15, **options,
+        )
+        if fetched.returncode:
+            self.reply(502, "Git could not check the remote.")
+            return
+        commits = subprocess.run(
+            ["git", "rev-list", "--count", "HEAD..@{upstream}"], timeout=5, **options,
+        )
+        if commits.returncode:
+            self.reply(409, "Git could not compare this branch with its upstream.")
+            return
+        self.reply(200, "Git checked the upstream.", behind=int(commits.stdout))
+
+    def reply(self, status, message, **details):
+        body = json.dumps({"message": message, **details}).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
