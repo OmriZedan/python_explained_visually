@@ -1,6 +1,6 @@
 # Python Explained Visually
 
-A desktop-first teaching aid. Lab 2 follows the handout’s warm-up, leap years, triangular numbers, even Fibonacci numbers, defaults and `None`, and the Euler’s number bonus.
+A teaching aid to help you figure out Python.
 
 ## Run locally
 
