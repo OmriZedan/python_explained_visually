@@ -4,13 +4,21 @@ A desktop-first teaching aid. Lab 2 follows the handout’s warm-up, leap years,
 
 ## Run locally
 
-From the repository root, run this with Python 3 installed:
+From the repository root, use the command for your operating system. Python 3 is required.
+
+**macOS and Linux**
 
 ```sh
 python3 serve.py
 ```
 
-On Windows, replace `python3` with `py -3`. Click the link in the startup banner or open [localhost:8000/#/](http://localhost:8000/#/) in your browser. Press Ctrl+C in the terminal to stop the server.
+**Windows (PowerShell or Command Prompt)**
+
+```powershell
+py -3 serve.py
+```
+
+Click the link in the startup banner or open [localhost:8000/#/](http://localhost:8000/#/) in your browser. Press Ctrl+C in the terminal to stop the server.
 
 ## Teach with Lab 2
 
