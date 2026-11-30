@@ -7,10 +7,10 @@ A desktop-first teaching aid. Lab 2 follows the handout’s warm-up, leap years,
 From the repository root, run this with Python 3 installed:
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+python3 serve.py
 ```
 
-On Windows, replace `python3` with `py -3`. Open [localhost:8000](http://localhost:8000/) in your browser. Press Ctrl+C in the terminal to stop the server.
+On Windows, replace `python3` with `py -3`. Click the link in the startup banner or open [localhost:8000/#/](http://localhost:8000/#/) in your browser. Press Ctrl+C in the terminal to stop the server.
 
 ## Teach with Lab 2
 
