@@ -14,6 +14,7 @@ const labs = [
     intro: 'Filter measurements, warm up benchmarks, and compare how work grows.', subjects: lab6Subjects },
 ];
 const drafts = new Map();
+let hintLanguage = 'en';
 let leavePage = () => {};
 
 function lessonPath(lab, subject) {
@@ -349,7 +350,10 @@ function showExercise(lab, subject, index) {
         </section>
       </div>
     </section>
-    <div id="solution-note" class="solution-note" role="tooltip" hidden></div>`;
+    <div id="solution-note" class="solution-note" role="group" aria-label="Line explanation" hidden>
+      <p id="solution-note-text" aria-live="polite"></p>
+      <button id="solution-note-language" type="button"></button>
+    </div>`;
 
   const editor = app.querySelector('#python-code');
   const run = app.querySelector('#run-code');
@@ -484,7 +488,10 @@ function showExercise(lab, subject, index) {
 function bindSolutionNotes({ code, notes }) {
   const listing = app.querySelector('#solution-code');
   const note = app.querySelector('#solution-note');
-  const descriptions = new Map(notes);
+  const noteText = note.querySelector('p');
+  const languageButton = note.querySelector('button');
+  const descriptions = new Map(notes.map(([line, en, he]) => [line, { en, he }]));
+  const annotatedLines = [];
   let active;
   let hideTimer;
 
@@ -496,20 +503,56 @@ function bindSolutionNotes({ code, notes }) {
 
   function scheduleClose() {
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(close, 180);
+    hideTimer = setTimeout(() => {
+      if (!note.matches(':hover, :focus-within') && document.activeElement !== active?.line) close();
+    }, 220);
   }
 
-  function open(line, description) {
-    clearTimeout(hideTimer);
-    active = line;
-    note.textContent = description;
-    note.hidden = false;
+  function renderHint() {
+    const { line, translation } = active;
+    const hebrew = hintLanguage === 'he';
+    noteText.lang = hintLanguage;
+    noteText.dir = hebrew ? 'rtl' : 'ltr';
+    noteText.replaceChildren();
+    translation[hintLanguage].split('`').forEach((part, index) => {
+      if (index % 2 === 0) {
+        noteText.append(part);
+      } else {
+        const codePart = document.createElement('code');
+        codePart.dir = 'ltr';
+        codePart.textContent = part;
+        noteText.append(codePart);
+      }
+    });
+    languageButton.textContent = hebrew ? 'English' : 'עברית';
+    languageButton.lang = hebrew ? 'en' : 'he';
+    languageButton.setAttribute('aria-label', hebrew ? 'Show hint in English' : 'הצגת הרמז בעברית');
     const anchor = line.getBoundingClientRect();
     const box = note.getBoundingClientRect();
     note.style.left = `${Math.max(12, Math.min(anchor.left + 18, document.documentElement.clientWidth - box.width - 12))}px`;
     const below = anchor.bottom + 6;
     note.style.top = `${below + box.height + 12 <= window.innerHeight ? below : Math.max(12, anchor.top - box.height - 6)}px`;
   }
+
+  function open(line, translation) {
+    clearTimeout(hideTimer);
+    active = { line, translation };
+    note.hidden = false;
+    renderHint();
+  }
+
+  languageButton.addEventListener('click', () => {
+    hintLanguage = hintLanguage === 'he' ? 'en' : 'he';
+    renderHint();
+  });
+  languageButton.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !active) return;
+    event.preventDefault();
+    const { line } = active;
+    const nextLine = annotatedLines[annotatedLines.indexOf(line) + 1];
+    close();
+    (event.shiftKey ? line : nextLine ?? app.querySelector('#run-code')).focus();
+  });
 
   code.split('\n').forEach((text, index) => {
     const description = descriptions.get(index + 1);
@@ -522,12 +565,24 @@ function bindSolutionNotes({ code, notes }) {
       const accessible = document.createElement('span');
       accessible.hidden = true;
       accessible.id = `solution-description-${index}`;
-      accessible.textContent = description;
+      accessible.textContent = description[hintLanguage].replaceAll('`', '');
+      accessible.lang = hintLanguage;
       listing.after(accessible);
       line.setAttribute('aria-describedby', accessible.id);
       line.addEventListener('pointerenter', () => open(line, description));
       line.addEventListener('pointerleave', scheduleClose);
-      line.addEventListener('focus', () => open(line, description));
+      annotatedLines.push(line);
+      line.addEventListener('focus', () => {
+        accessible.textContent = description[hintLanguage].replaceAll('`', '');
+        accessible.lang = hintLanguage;
+        open(line, description);
+      });
+      line.addEventListener('keydown', (event) => {
+        if (event.key === 'Tab' && !event.shiftKey && active?.line === line) {
+          event.preventDefault();
+          languageButton.focus();
+        }
+      });
       line.addEventListener('blur', scheduleClose);
       line.addEventListener('click', () => open(line, description));
     }
@@ -535,10 +590,13 @@ function bindSolutionNotes({ code, notes }) {
   });
 
   const onEscape = (event) => {
-    if (event.key === 'Escape' && active) close();
+    if (event.key !== 'Escape' || !active) return;
+    if (note.contains(document.activeElement)) active.line.focus();
+    close();
   };
   note.addEventListener('pointerenter', () => clearTimeout(hideTimer));
   note.addEventListener('pointerleave', scheduleClose);
+  note.addEventListener('focusout', scheduleClose);
   window.addEventListener('keydown', onEscape);
   window.addEventListener('scroll', close, true);
   window.addEventListener('resize', close);

@@ -337,3 +337,17 @@ pre { margin: 0; padding: 12px; border-radius: 12px; background: #0f1019; overfl
   cursor: pointer;
 }
 #copy-code:hover { border-color: var(--accent); }
+
+.solution-note p { margin: 0; }
+.solution-note p[dir="rtl"] { text-align: right; }
+.solution-note code { unicode-bidi: isolate; }
+#solution-note-language {
+  margin-top: 9px;
+  padding: 3px 10px;
+  border: 1px solid #a497dc;
+  border-radius: 20px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#solution-note-language:hover { border-color: var(--accent); }

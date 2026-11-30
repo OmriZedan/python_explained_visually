@@ -5,7 +5,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Read the argument order carefully. n divides m when m leaves no remainder after division by n."
+          "Read the argument order carefully. n divides m when m leaves no remainder after division by n.",
+          "שימו לב לסדר הארגומנטים. `n` מחלק את `m` אם לא נשארת שארית כשמחלקים את `m` ב־`n`."
         ]
       ]
     },
@@ -14,7 +15,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The early return handles positives. The next branch handles negatives, leaving only zero."
+          "The early return handles positives. The next branch handles negatives, leaving only zero.",
+          "החזרה מוקדמת מטפלת במספרים חיוביים. התנאי הבא מטפל בשליליים, וכך נשאר רק המקרה של אפס."
         ]
       ]
     },
@@ -23,7 +25,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The stop in range is exclusive, so n + 1 makes the final value n."
+          "The stop in range is exclusive, so n + 1 makes the final value n.",
+          "`range` לא כולל את נקודת העצירה. לכן `n + 1` גורם לכך שהערך האחרון יהיה `n`."
         ]
       ]
     }
@@ -34,7 +37,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Ordinary years must divide by 4. For a century, the test on the right also requires divisibility by 400."
+          "Ordinary years must divide by 4. For a century, the test on the right also requires divisibility by 400.",
+          "השנה צריכה להתחלק ב־4. אם היא מתחלקת גם ב־100, היא חייבת להתחלק ב־400."
         ]
       ]
     },
@@ -43,11 +47,13 @@ const exerciseSolutions = {
       "notes": [
         [
           8,
-          "Read the current year at runtime so the wording changes as time passes."
+          "Read the current year at runtime so the wording changes as time passes.",
+          "קוראים את השנה הנוכחית בזמן הריצה, כדי שהניסוח יתעדכן עם הזמן."
         ],
         [
           12,
-          "The current year uses present tense. The leap-year Boolean independently controls whether to add ‘not’."
+          "The current year uses present tense. The leap-year Boolean independently controls whether to add ‘not’.",
+          "לשנה הנוכחית משתמשים בזמן הווה. הבדיקה אם זו שנה מעוברת קובעת בנפרד אם להוסיף `not`."
         ]
       ]
     },
@@ -56,11 +62,13 @@ const exerciseSolutions = {
       "notes": [
         [
           19,
-          "Check for the empty line before calling int. It signals the end of input."
+          "Check for the empty line before calling int. It signals the end of input.",
+          "בודקים אם השורה ריקה לפני שקוראים ל־`int`. שורה ריקה מסמנת את סוף הקלט."
         ],
         [
           21,
-          "input returns text. Convert it to an integer before calling the leap-year function."
+          "input returns text. Convert it to an integer before calling the leap-year function.",
+          "`input` מחזירה טקסט. ממירים אותו למספר שלם לפני שקוראים לפונקציה שבודקת את השנה."
         ]
       ]
     }
@@ -71,11 +79,13 @@ const exerciseSolutions = {
       "notes": [
         [
           14,
-          "Stop at the first total that reaches or passes num, including an exact match."
+          "Stop at the first total that reaches or passes num, including an exact match.",
+          "עוצרים בסכום הראשון שמגיע ל־`num` או עובר אותו. גם שוויון מספיק."
         ],
         [
           16,
-          "Each new row adds one more item than the previous row. The accumulated total is triangular."
+          "Each new row adds one more item than the previous row. The accumulated total is triangular.",
+          "בכל שורה חדשה יש פריט אחד יותר מבשורה הקודמת. הסכום המצטבר הוא מספר משולשי."
         ]
       ]
     }
@@ -86,11 +96,13 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Decrease the remaining count only when the current Fibonacci value is even. Zero counts first."
+          "Decrease the remaining count only when the current Fibonacci value is even. Zero counts first.",
+          "מקטינים את הספירה רק כשאיבר פיבונאצ׳י הנוכחי זוגי. אפס נספר ראשון."
         ],
         [
           2,
-          "The update uses both old values before writing either new value."
+          "The update uses both old values before writing either new value.",
+          "פייתון מחשבת את שני הערכים החדשים לפי הערכים הישנים לפני שהיא מעדכנת את המשתנים."
         ]
       ]
     }
@@ -101,11 +113,13 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Missing expiry days skip the expiry comparisons. A real number such as zero still goes through them."
+          "Missing expiry days skip the expiry comparisons. A real number such as zero still goes through them.",
+          "אם מספר הימים חסר, מדלגים על בדיקת התוקף. ערך מספרי כמו אפס עדיין נבדק."
         ],
         [
           9,
-          "VAT is calculated after applying the discount, except for the two exempt categories."
+          "VAT is calculated after applying the discount, except for the two exempt categories.",
+          "מחשבים מע״מ אחרי ההנחה. שתי הקטגוריות הפטורות לא מחויבות במע״מ."
         ]
       ]
     }
@@ -116,11 +130,13 @@ const exerciseSolutions = {
       "notes": [
         [
           5,
-          "This computes the next term without adding it. Stop as soon as it is no larger than half of precision."
+          "This computes the next term without adding it. Stop as soon as it is no larger than half of precision.",
+          "מחשבים את האיבר הבא בלי להוסיף אותו. עוצרים ברגע שהוא קטן ממחצית `precision` או שווה לה."
         ],
         [
           6,
-          "Dividing the previous term by n grows the factorial in its denominator without an import."
+          "Dividing the previous term by n grows the factorial in its denominator without an import.",
+          "חלוקת האיבר הקודם ב־`n` מגדילה את העצרת שבמכנה בלי לייבא מודול."
         ]
       ]
     }
@@ -131,7 +147,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Python indexes start at zero, so index 0 is the first item. The function expects a non-empty sequence."
+          "Python indexes start at zero, so index 0 is the first item. The function expects a non-empty sequence.",
+          "האינדקסים בפייתון מתחילים באפס, ולכן אינדקס 0 מצביע על הפריט הראשון. הפונקציה מצפה לרצף שאינו ריק."
         ]
       ]
     },
@@ -140,7 +157,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Index -1 selects the last item. The conditional checks for an empty sequence before indexing."
+          "Index -1 selects the last item. The conditional checks for an empty sequence before indexing.",
+          "אינדקס `-1` מצביע על הפריט האחרון. התנאי בודק שהרצף אינו ריק לפני הגישה לפריט."
         ]
       ]
     },
@@ -149,7 +167,8 @@ const exerciseSolutions = {
       "notes": [
         [
           3,
-          "range excludes its endpoint. Adding one includes n."
+          "range excludes its endpoint. Adding one includes n.",
+          "`range` לא כולל את נקודת העצירה. הוספת אחת כוללת את `n`."
         ]
       ]
     },
@@ -158,7 +177,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The function name says keys, but the handout asks for the numeric values. The sum of no values is zero."
+          "The function name says keys, but the handout asks for the numeric values. The sum of no values is zero.",
+          "שם הפונקציה מזכיר מפתחות, אבל לפי התרגיל מסכמים את הערכים המספריים במילון. סכום של מילון ריק הוא אפס."
         ]
       ]
     }
@@ -169,7 +189,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Step direction determines how to extend the exclusive boundary. The stop value is included only if the step lands on it."
+          "Step direction determines how to extend the exclusive boundary. The stop value is included only if the step lands on it.",
+          "כיוון הצעד קובע איך להרחיב את גבול הטווח שאינו כלול. ערך הסיום ייכלל רק אם אחד הצעדים מגיע אליו בדיוק."
         ]
       ]
     }
@@ -180,7 +201,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The outer iteration makes one row per offset. The inner iteration adds that offset to every input value."
+          "The outer iteration makes one row per offset. The inner iteration adds that offset to every input value.",
+          "הלולאה החיצונית יוצרת שורה לכל תוספת. הפנימית מוסיפה את אותה תוספת לכל ערך בקלט."
         ]
       ]
     },
@@ -189,11 +211,13 @@ const exerciseSolutions = {
       "notes": [
         [
           1,
-          "The tuple keeps old calls working. The loop also works with any supplied sequence of offsets."
+          "The tuple keeps old calls working. The loop also works with any supplied sequence of offsets.",
+          "הטאפל שומר על ההתנהגות של הקריאות הקודמות. הלולאה עובדת גם עם רצף תוספות אחר שנמסר לפונקציה."
         ],
         [
           2,
-          "Each new offset creates a fresh row to keep the table rectangular."
+          "Each new offset creates a fresh row to keep the table rectangular.",
+          "לכל תוספת יוצרים שורה חדשה, כדי שלכל השורות בטבלה יהיה אותו מספר עמודות."
         ]
       ]
     }
@@ -204,7 +228,8 @@ const exerciseSolutions = {
       "notes": [
         [
           5,
-          "Replace punctuation with spaces so words on either side stay separate. Then lowercase and split."
+          "Replace punctuation with spaces so words on either side stay separate. Then lowercase and split.",
+          "מחליפים סימני פיסוק ברווחים כדי שמילים משני הצדדים יישארו נפרדות. אחר כך ממירים לאותיות קטנות ומפצלים."
         ]
       ]
     },
@@ -213,11 +238,13 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "For a word seen for the first time, start its count at zero."
+          "For a word seen for the first time, start its count at zero.",
+          "כשמילה מופיעה לראשונה, מתחילים את הספירה שלה מאפס."
         ],
         [
           7,
-          "Relative frequency uses the total word count, including repeats, as its denominator."
+          "Relative frequency uses the total word count, including repeats, as its denominator.",
+          "בשכיחות יחסית מחלקים במספר כל המילים, כולל החזרות."
         ]
       ]
     },
@@ -226,7 +253,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The context manager closes the file when the block finishes, even though it returns from inside the block."
+          "The context manager closes the file when the block finishes, even though it returns from inside the block.",
+          "`with` סוגר את הקובץ בסיום הבלוק, גם כשיוצאים מתוכו באמצעות `return`."
         ]
       ]
     },
@@ -235,11 +263,13 @@ const exerciseSolutions = {
       "notes": [
         [
           7,
-          "Count across all books together and exclude stop words when choosing the winner."
+          "Count across all books together and exclude stop words when choosing the winner.",
+          "סופרים מופעים בכל הספרים ביחד ומדלגים על מילות עצירה כשבוחרים את המילה השכיחה ביותר."
         ],
         [
           9,
-          "Intersection keeps only words appearing in every book from Author A."
+          "Intersection keeps only words appearing in every book from Author A.",
+          "חיתוך הקבוצות משאיר רק מילים שמופיעות בכל ספר של מחבר א׳."
         ]
       ]
     }
@@ -250,7 +280,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "CSV fields are text. float converts each field, and list gathers the results."
+          "CSV fields are text. float converts each field, and list gathers the results.",
+          "שדות בקובץ CSV הם טקסט. `float` ממירה כל שדה, ו־`list` אוספת את התוצאות."
         ]
       ]
     },
@@ -259,7 +290,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Each input value is multiplied by the same factor and stored in a new list."
+          "Each input value is multiplied by the same factor and stored in a new list.",
+          "מכפילים כל ערך באותו גורם ושומרים את התוצאות ברשימה חדשה."
         ]
       ]
     },
@@ -268,7 +300,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Reuse the same column index for every row."
+          "Reuse the same column index for every row.",
+          "משתמשים באותו אינדקס של עמודה בכל שורה."
         ]
       ]
     },
@@ -277,7 +310,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Unpacking the rows into zip groups values that share a column, which you can sum together."
+          "Unpacking the rows into zip groups values that share a column, which you can sum together.",
+          "פריסת השורות כארגומנטים ל־`zip` מקבצת ערכים מאותה עמודה, ואז אפשר לסכם אותם ביחד."
         ]
       ]
     },
@@ -286,7 +320,8 @@ const exerciseSolutions = {
       "notes": [
         [
           5,
-          "Start day IDs at one. Convert the ID to text and parse each stripped line as a date."
+          "Start day IDs at one. Convert the ID to text and parse each stripped line as a date.",
+          "מזהי הימים מתחילים ב־1. ממירים את המזהה לטקסט, מסירים רווחים ותווי שורה מהקצוות ומפרשים כל שורה כתאריך."
         ]
       ]
     }
@@ -297,7 +332,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Remove commas before int sees the text so only the sign and digits remain."
+          "Remove commas before int sees the text so only the sign and digits remain.",
+          "מסירים את הפסיקים לפני הקריאה ל־`int`, כדי להשאיר רק את הספרות ואת סימן המספר."
         ]
       ]
     },
@@ -306,7 +342,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Bitwise AND with 1 keeps only the lowest binary bit. A zero bit means the integer is even."
+          "Bitwise AND with 1 keeps only the lowest binary bit. A zero bit means the integer is even.",
+          "פעולת AND עם 1 משאירה רק את הסיבית הימנית ביותר. אם היא אפס, המספר זוגי."
         ]
       ]
     },
@@ -315,7 +352,8 @@ const exerciseSolutions = {
       "notes": [
         [
           5,
-          "Assign through the existing list so the caller sees the change. Count only replacements."
+          "Assign through the existing list so the caller sees the change. Count only replacements.",
+          "מעדכנים פריט ברשימה הקיימת, כדי שהקוד שקרא לפונקציה יראה את השינוי. סופרים רק החלפות."
         ]
       ]
     },
@@ -324,7 +362,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Use the mapped value when x is a key, and the original x otherwise. The comprehension makes a new list."
+          "Use the mapped value when x is a key, and the original x otherwise. The comprehension makes a new list.",
+          "אם `x` הוא מפתח במילון, משתמשים בערך ששויך לו. אחרת שומרים את `x`. ביטוי הרשימה יוצר רשימה חדשה."
         ]
       ]
     }
@@ -335,7 +374,8 @@ const exerciseSolutions = {
       "notes": [
         [
           3,
-          "Start at index zero and jump k positions each time. The last index must be below len(seq)."
+          "Start at index zero and jump k positions each time. The last index must be below len(seq).",
+          "מתחילים באינדקס אפס ומתקדמים ב־`k` מקומות בכל צעד. האינדקס האחרון חייב להיות קטן מ־`len(seq)`."
         ]
       ]
     },
@@ -344,7 +384,8 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Subtract the previous value from the current value. Starting at index one gives a previous neighbor."
+          "Subtract the previous value from the current value. Starting at index one gives a previous neighbor.",
+          "מחסרים את הערך הקודם מהערך הנוכחי. מתחילים באינדקס 1 כדי שלכל ערך שנבדק יהיה קודֵם."
         ]
       ]
     },
@@ -353,7 +394,8 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Read both values at the same index, then keep the larger one."
+          "Read both values at the same index, then keep the larger one.",
+          "קוראים את שני הערכים באותו אינדקס ושומרים את הגדול מביניהם."
         ]
       ]
     },
@@ -362,7 +404,8 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Strictly greater excludes values that equal the threshold."
+          "Strictly greater excludes values that equal the threshold.",
+          "ההשוואה משתמשת בגדול ממש, כך שערך ששווה לסף לא נספר."
         ]
       ]
     }
@@ -373,7 +416,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Read digits from the right so exponent zero starts at the ones place."
+          "Read digits from the right so exponent zero starts at the ones place.",
+          "קוראים את הספרות מימין, כדי שחזקה אפס תתאים לספרת האחדות."
         ]
       ]
     },
@@ -382,11 +426,13 @@ const exerciseSolutions = {
       "notes": [
         [
           5,
-          "The number of places after the point determines the denominator before reduction."
+          "The number of places after the point determines the denominator before reduction.",
+          "מספר הספרות אחרי הנקודה קובע את המכנה לפני הצמצום."
         ],
         [
           6,
-          "Divide numerator and denominator by their greatest common divisor to get a reduced pair."
+          "Divide numerator and denominator by their greatest common divisor to get a reduced pair.",
+          "מחלקים את המונה והמכנה במחלק המשותף הגדול ביותר כדי לקבל שבר מצומצם."
         ]
       ]
     },
@@ -395,11 +441,13 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Split at the radix point to count fractional places, then read all digits together as a numerator."
+          "Split at the radix point to count fractional places, then read all digits together as a numerator.",
+          "מפצלים בנקודת הבסיס כדי לספור את הספרות שאחריה, ואז קוראים את כל הספרות ברצף כדי לקבל את המונה."
         ],
         [
           5,
-          "Only the number of fractional places affects the denominator."
+          "Only the number of fractional places affects the denominator.",
+          "רק מספר הספרות שאחרי הנקודה קובע את המכנה."
         ]
       ]
     }
@@ -410,7 +458,8 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Dividing by the base gives the next quotient and the lowest remaining digit. Insert that digit at the front."
+          "Dividing by the base gives the next quotient and the lowest remaining digit. Insert that digit at the front.",
+          "חלוקה בבסיס נותנת את המנה הבאה ואת הספרה הימנית מבין הספרות שנותרו. מכניסים את הספרה בתחילת הרשימה."
         ]
       ]
     },
@@ -419,11 +468,13 @@ const exerciseSolutions = {
       "notes": [
         [
           5,
-          "Multiply the remainder by the base. The resulting quotient is the next digit, and the remainder feeds the next step."
+          "Multiply the remainder by the base. The resulting quotient is the next digit, and the remainder feeds the next step.",
+          "מכפילים את השארית בבסיס. המנה השלמה היא הספרה הבאה, והשארית משמשת בצעד הבא."
         ],
         [
           4,
-          "The digit limit stops expansions that would otherwise repeat indefinitely."
+          "The digit limit stops expansions that would otherwise repeat indefinitely.",
+          "מגבלת הספרות עוצרת ייצוגים שעלולים להימשך בלי סוף."
         ]
       ]
     },
@@ -432,11 +483,13 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Split the absolute value into whole and fractional parts. Handle the sign separately."
+          "Split the absolute value into whole and fractional parts. Handle the sign separately.",
+          "מפרידים את הערך המוחלט לחלק שלם ולחלק שברי. מטפלים בסימן בנפרד."
         ],
         [
           13,
-          "When no fractional digits are produced, keep a zero after the point."
+          "When no fractional digits are produced, keep a zero after the point.",
+          "אם לא התקבלו ספרות שבריות, משאירים אפס אחרי הנקודה."
         ]
       ]
     }
@@ -447,7 +500,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Each row is totaled independently, so there is one result per row."
+          "Each row is totaled independently, so there is one result per row.",
+          "מסכמים כל שורה בפני עצמה, ולכן מתקבלת תוצאה אחת לכל שורה."
         ]
       ]
     },
@@ -456,7 +510,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "zip groups values from matching positions across rows. Convert each group to a new row."
+          "zip groups values from matching positions across rows. Convert each group to a new row.",
+          "`zip` מקבצת ערכים שנמצאים באותו מיקום בשורות שונות. כל קבוצה הופכת לשורה חדשה."
         ]
       ]
     },
@@ -465,7 +520,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Group the rows by column first, then add each group."
+          "Group the rows by column first, then add each group.",
+          "מקבצים את הערכים לפי עמודות, ואז מסכמים כל קבוצה."
         ]
       ]
     },
@@ -474,7 +530,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The slice includes start and excludes stop. Replace that slice with a single row of column sums."
+          "The slice includes start and excludes stop. Replace that slice with a single row of column sums.",
+          "החיתוך כולל את `start` ולא את `stop`. מחליפים את החלק הזה בשורה אחת של סכומי עמודות."
         ]
       ]
     }
@@ -485,7 +542,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The candidates are indexes. The key reads the value at each index without changing what min returns."
+          "The candidates are indexes. The key reads the value at each index without changing what min returns.",
+          "המועמדים הם אינדקסים. פונקציית המפתח קוראת את הערך בכל אינדקס, אבל `min` עדיין מחזירה אינדקס."
         ]
       ]
     },
@@ -494,7 +552,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "After sorting in ascending order, the final k entries are the largest and stay in ascending order."
+          "After sorting in ascending order, the final k entries are the largest and stay in ascending order.",
+          "אחרי מיון בסדר עולה, `k` הפריטים האחרונים הם הגדולים ביותר ונשארים בסדר עולה."
         ]
       ]
     },
@@ -503,7 +562,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Apply len once to each string, then collect the lengths into a list."
+          "Apply len once to each string, then collect the lengths into a list.",
+          "מפעילים את `len` פעם אחת על כל מחרוזת, ואז אוספים את האורכים לרשימה."
         ]
       ]
     },
@@ -512,7 +572,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The candidates are keys. The sort compares each key by looking up its associated value."
+          "The candidates are keys. The sort compares each key by looking up its associated value.",
+          "המועמדים הם מפתחות המילון. המיון משווה ביניהם לפי הערך המשויך לכל מפתח."
         ]
       ]
     }
@@ -523,7 +584,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Sort a copy and skip its first two entries so the original stays intact and the lowest grades are excluded."
+          "Sort a copy and skip its first two entries so the original stays intact and the lowest grades are excluded.",
+          "ממיינים עותק ומדלגים על שני הפריטים הראשונים. כך ציוני המקור נשמרים ושני הציונים הנמוכים לא נספרים."
         ]
       ]
     },
@@ -532,7 +594,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "This index selects the lower middle for even lengths and the only middle for odd lengths."
+          "This index selects the lower middle for even lengths and the only middle for odd lengths.",
+          "האינדקס הזה בוחר את האיבר האמצעי התחתון כשהאורך זוגי, ואת האיבר האמצעי היחיד כשהאורך אי־זוגי."
         ]
       ]
     },
@@ -541,7 +604,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Sorting makes order irrelevant while keeping repeated values, so equality still checks multiplicity."
+          "Sorting makes order irrelevant while keeping repeated values, so equality still checks multiplicity.",
+          "המיון מבטל את חשיבות הסדר אבל משאיר חזרות. לכן ההשוואה עדיין בודקת כמה פעמים כל ערך מופיע."
         ]
       ]
     }
@@ -552,7 +616,8 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Check whether this item matches one already visited, before adding it. This also works for items such as lists."
+          "Check whether this item matches one already visited, before adding it. This also works for items such as lists.",
+          "לפני שמוסיפים את הפריט, בודקים אם הוא שווה לפריט שכבר ראינו. זה עובד גם כשהפריטים עצמם הם רשימות."
         ]
       ]
     },
@@ -561,7 +626,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The reference contains every allowed index once. Sorting the candidate makes the two orders comparable."
+          "The reference contains every allowed index once. Sorting the candidate makes the two orders comparable.",
+          "הרשימה להשוואה מכילה כל אינדקס מותר פעם אחת. מיון הקלט מאפשר להשוות ביניהן."
         ]
       ]
     },
@@ -570,7 +636,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Build the list in visit order before checking whether that list is nondecreasing."
+          "Build the list in visit order before checking whether that list is nondecreasing.",
+          "יוצרים רשימה לפי סדר האינדקסים הנתון, ואז בודקים אם הערכים בה לעולם לא יורדים."
         ]
       ]
     }
@@ -581,7 +648,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Compare each row by its sum. sorted returns the original row objects in a new order."
+          "Compare each row by its sum. sorted returns the original row objects in a new order.",
+          "משווים בין השורות לפי הסכום של כל אחת. `sorted` מחזירה את שורות המקור בסדר חדש."
         ]
       ]
     },
@@ -590,7 +658,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "max compares lengths but returns the winning word, not its length."
+          "max compares lengths but returns the winning word, not its length.",
+          "`max` משווה אורכים ומחזירה את המילה שנבחרה. האורך משמש רק להשוואה."
         ]
       ]
     },
@@ -599,7 +668,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "A set keeps each letter once, so its length measures how many different letters the word contains."
+          "A set keeps each letter once, so its length measures how many different letters the word contains.",
+          "קבוצה שומרת כל אות פעם אחת. מספר הפריטים בקבוצה הוא מספר האותיות השונות במילה."
         ]
       ]
     },
@@ -608,7 +678,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Use the chosen column as the key for each entire row."
+          "Use the chosen column as the key for each entire row.",
+          "משתמשים בערך מהעמודה שנבחרה כמפתח המיון של כל השורה."
         ]
       ]
     },
@@ -617,11 +688,13 @@ const exerciseSolutions = {
       "notes": [
         [
           3,
-          "When no key is supplied, compare the items themselves."
+          "When no key is supplied, compare the items themselves.",
+          "אם לא נמסרה פונקציית מפתח, משווים את הפריטים עצמם."
         ],
         [
           7,
-          "Compare the keys, but shift the original items in place. Strict comparison leaves equal keys in their original order."
+          "Compare the keys, but shift the original items in place. Strict comparison leaves equal keys in their original order.",
+          "משווים את המפתחות ומזיזים את הפריטים בתוך הרשימה המקורית. השוואה של גדול ממש שומרת על הסדר המקורי של פריטים עם מפתחות שווים."
         ]
       ]
     }
@@ -632,7 +705,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Sort indexes rather than values. The key translates each index to the value used to order it."
+          "Sort indexes rather than values. The key translates each index to the value used to order it.",
+          "ממיינים את האינדקסים. פונקציית המפתח מתרגמת כל אינדקס לערך שלפיו ממיינים."
         ]
       ]
     },
@@ -641,7 +715,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Each index pulls a value from the original list. This works on any parallel list with the same positions."
+          "Each index pulls a value from the original list. This works on any parallel list with the same positions.",
+          "כל אינדקס שולף ערך מרשימת המקור. אפשר להחיל אותו סדר גם על רשימה מקבילה עם אותם מיקומים."
         ]
       ]
     }
@@ -652,7 +727,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "This lab sums from zero up to but excluding n, so range(n) gives exactly the requested terms."
+          "This lab sums from zero up to but excluding n, so range(n) gives exactly the requested terms.",
+          "במעבדה הזו מסכמים מאפס ועד `n - 1`, ולכן `range(n)` נותן בדיוק את האיברים הדרושים."
         ]
       ]
     },
@@ -661,7 +737,8 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "The remainder is the next bit. Appending each remainder produces bits from least to most significant."
+          "The remainder is the next bit. Appending each remainder produces bits from least to most significant.",
+          "השארית היא הסיבית הבאה. הוספת כל שארית לסוף יוצרת סדר מהסיבית הפחות משמעותית למשמעותית ביותר."
         ]
       ]
     },
@@ -670,7 +747,8 @@ const exerciseSolutions = {
       "notes": [
         [
           5,
-          "Move the larger neighbor right so there is space to place the saved item further left."
+          "Move the larger neighbor right so there is space to place the saved item further left.",
+          "מזיזים את השכן הגדול ימינה, כדי לפנות מקום לפריט ששמרנו במיקום שמאלה יותר."
         ]
       ]
     }
@@ -681,7 +759,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Divide the total by the number of observations. The collection must be non-empty."
+          "Divide the total by the number of observations. The collection must be non-empty.",
+          "מחלקים את הסכום במספר התצפיות. האוסף חייב להכיל לפחות תצפית אחת."
         ]
       ]
     },
@@ -690,7 +769,8 @@ const exerciseSolutions = {
       "notes": [
         [
           3,
-          "Squaring each deviation keeps differences on either side of the mean from canceling. Divide by the full population size."
+          "Squaring each deviation keeps differences on either side of the mean from canceling. Divide by the full population size.",
+          "העלאה בריבוע מונעת מסטיות משני צידי הממוצע לבטל זו את זו. מחלקים במספר התצפיות הכולל."
         ]
       ]
     },
@@ -699,7 +779,8 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Use distance from the mean, and keep observations exactly at the two-standard-deviation boundary."
+          "Use distance from the mean, and keep observations exactly at the two-standard-deviation boundary.",
+          "משתמשים במרחק מהממוצע. שומרים גם תצפיות שנמצאות בדיוק במרחק שתי סטיות תקן."
         ]
       ]
     },
@@ -708,7 +789,8 @@ const exerciseSolutions = {
       "notes": [
         [
           5,
-          "Recalculate the mean once on the filtered list. The filter itself uses the original mean and spread."
+          "Recalculate the mean once on the filtered list. The filter itself uses the original mean and spread.",
+          "מחשבים מחדש את הממוצע על הרשימה המסוננת. הסינון עצמו משתמש בממוצע ובפיזור של הרשימה המקורית."
         ]
       ]
     }
@@ -719,7 +801,8 @@ const exerciseSolutions = {
       "notes": [
         [
           8,
-          "Subtract the starting clock reading, then divide by one million to convert nanoseconds to milliseconds."
+          "Subtract the starting clock reading, then divide by one million to convert nanoseconds to milliseconds.",
+          "מחסרים את קריאת השעון בתחילת המדידה ומחלקים במיליון כדי להמיר ננו־שניות למילי־שניות."
         ]
       ]
     },
@@ -728,11 +811,13 @@ const exerciseSolutions = {
       "notes": [
         [
           4,
-          "Run these calls before collecting samples. Their durations are intentionally left out."
+          "Run these calls before collecting samples. Their durations are intentionally left out.",
+          "מבצעים את קריאות החימום לפני שאוספים מדידות. זמני החימום נשארים מחוץ לתוצאה."
         ],
         [
           7,
-          "Only this loop produces measurements, so the return list has exactly reps entries."
+          "Only this loop produces measurements, so the return list has exactly reps entries.",
+          "רק הלולאה הזו אוספת מדידות, ולכן ברשימה המוחזרת יש בדיוק `reps` ערכים."
         ]
       ]
     },
@@ -741,11 +826,13 @@ const exerciseSolutions = {
       "notes": [
         [
           8,
-          "Create the fresh input before starting the clock. Mutating functions then get an untouched input each time."
+          "Create the fresh input before starting the clock. Mutating functions then get an untouched input each time.",
+          "מכינים קלט חדש לפני שמפעילים את השעון. כך פונקציות שמשנות את הקלט מקבלות בכל פעם קלט שלא שונה."
         ],
         [
           5,
-          "Warm-ups need fresh inputs too. Their calls are still outside the timing loop."
+          "Warm-ups need fresh inputs too. Their calls are still outside the timing loop.",
+          "גם קריאות החימום צריכות קלט חדש, והן עדיין מתבצעות מחוץ ללולאת המדידה."
         ]
       ]
     }
@@ -756,7 +843,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The returned function takes no arguments and remembers n from its enclosing factory call."
+          "The returned function takes no arguments and remembers n from its enclosing factory call.",
+          "הפונקציה המוחזרת לא מקבלת ארגומנטים וזוכרת את `n` מהקריאה לפונקציה שיצרה אותה."
         ]
       ]
     },
@@ -765,7 +853,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "Build the list inside the returned function so each call receives its own list."
+          "Build the list inside the returned function so each call receives its own list.",
+          "בונים את הרשימה בתוך הפונקציה המוחזרת, כך שכל קריאה יוצרת רשימה משלה."
         ]
       ]
     },
@@ -774,7 +863,8 @@ const exerciseSolutions = {
       "notes": [
         [
           8,
-          "Create a generator for one size, then pass that function to time_function along with the requested counts."
+          "Create a generator for one size, then pass that function to time_function along with the requested counts.",
+          "יוצרים פונקציה שמייצרת קלט בגודל מסוים, ואז מעבירים אותה ל־`time_function` עם מספר החזרות וקריאות החימום."
         ]
       ]
     }
@@ -785,7 +875,8 @@ const exerciseSolutions = {
       "notes": [
         [
           2,
-          "The reversed case shifts 0 items, then 1, then 2, and so on. Adding those counts gives this formula."
+          "The reversed case shifts 0 items, then 1, then 2, and so on. Adding those counts gives this formula.",
+          "בקלט בסדר הפוך מזיזים תחילה 0 פריטים, אחר כך 1, אחר כך 2 וכן הלאה. סכום ההזזות נותן את הנוסחה."
         ]
       ]
     }
@@ -796,7 +887,8 @@ const exerciseSolutions = {
       "notes": [
         [
           6,
-          "Carry the previous total forward. Each new prefix adds just one value instead of summing from scratch."
+          "Carry the previous total forward. Each new prefix adds just one value instead of summing from scratch.",
+          "שומרים את הסכום הקודם. לכל קידומת מוסיפים רק איבר אחד, במקום לסכם שוב מההתחלה."
         ]
       ]
     },
@@ -805,7 +897,8 @@ const exerciseSolutions = {
       "notes": [
         [
           3,
-          "A step of -1 traverses the list backwards and creates a copy in one pass."
+          "A step of -1 traverses the list backwards and creates a copy in one pass.",
+          "צעד של `-1` עובר על הרשימה מהסוף להתחלה ויוצר עותק במעבר אחד."
         ]
       ]
     }
