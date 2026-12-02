@@ -12,6 +12,8 @@ const labs = [
     intro: 'Order values, compare sequences, and sort by computed keys.', subjects: lab5Subjects },
   { number: '06', path: '#/lab-6', title: 'Timing and efficiency',
     intro: 'Filter measurements, warm up benchmarks, and compare how work grows.', subjects: lab6Subjects },
+  { number: '07', path: '#/lab-7', title: 'Search and reduction',
+    intro: 'Narrow search ranges, reduce problems, and compare how algorithms scale.', subjects: lab7Subjects },
 ];
 const drafts = new Map();
 let hintLanguage = 'en';
@@ -51,7 +53,8 @@ function bindDescription(lab, subject, index, english) {
   const description = app.querySelector('#localized-description');
   const button = app.querySelector('#description-language');
   const status = app.querySelector('#localized-check-note');
-  const hebrew = hebrewDescriptions[`${Number(lab.number)}/${subject.id}`][index];
+  const lessonTranslation = index === 0 ? subject.hebrew : subject.exercises[index - 1].hebrew;
+  const hebrew = lessonTranslation ?? hebrewDescriptions[`${Number(lab.number)}/${subject.id}`][index];
 
   function render() {
     const inHebrew = descriptionLanguage === 'he';
@@ -345,7 +348,7 @@ function showExercise(lab, subject, index) {
   }).join('\n') : target;
   const checks = dynamicYear ? `${check}\nprint(leap_year_user_message(${year}))` : check;
   const path = practicePath(lab, subject, index);
-  const solution = exerciseSolutions[`${Number(lab.number)}/${subject.id}`][index];
+  const solution = subject.exercises[index].solution ?? exerciseSolutions[`${Number(lab.number)}/${subject.id}`][index];
   app.innerHTML = `
     <section>
       <div class="localized-heading">

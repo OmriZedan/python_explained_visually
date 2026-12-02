@@ -44,6 +44,10 @@ Open **Loops and number bases** to trace list mutation, indexed selections, exac
 
 **Sorting and sort keys** covers the lower median, permutation checks, custom keys, in-place sorting, and argsort. **Timing and efficiency** covers warm-up runs, outlier filtering, fresh inputs, generator factories, growth rates, and more efficient list operations. The browser timing exercise uses a deterministic clock to check the code. Use the course’s `timing.py` and Matplotlib for measured runtimes and the handout’s PDF plots.
 
+## Teach with Lab 7
+
+**Search and reduction** covers binary search, counting digits, repeated multiplication and exponentiation by squaring, prime factorisation, bisection, and the Two Sum bonus. Change the example inputs to see how the problem shrinks at each step.
+
 ## Worked solutions
 
 Every practice page has a **Show me how** button. Hover over or focus highlighted lines to read explanations, or run the worked solution against the exercise’s samples. **Back to my code** restores the editor with the student’s draft.
@@ -55,5 +59,6 @@ Every practice page has a **Show me how** button. Hover over or focus highlighte
 - `site/lab-4.js` holds Lab 4 examples and exercises.
 - `site/lab-5.js` and `site/lab-6.js` hold the sorting and timing lessons.
 - `site/exercise-solutions.js` holds worked code and line annotations for Labs 2–6.
+- `site/lab-7.js` holds the search and reduction lessons, worked solutions, and translations.
 - `site/app.js` renders the pages and manages navigation and drafts.
 - `site/python-worker.js` runs practice code in a browser worker.
