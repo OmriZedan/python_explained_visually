@@ -444,7 +444,7 @@ function showExercise(lab, subject, index) {
       return;
     }
 
-    const loadError = 'Python could not start. Check your internet connection and try again.';
+    const loadError = 'The browser’s Python runtime could not start. Reload and try again.';
     try {
       worker = new Worker('python-worker.js');
     } catch {
@@ -478,7 +478,7 @@ function showExercise(lab, subject, index) {
       }
 
       stopRun();
-      if (data.type === 'load-error') showResult(loadError, '', 'error');
+      if (data.type === 'load-error') showResult(loadError, data.detail, 'error');
       else if (data.error) {
         showResult('Python stopped with an error. Edit your code and try again.',
           [data.stdout, data.stderr, data.error].filter(Boolean).join('\n'), 'error');

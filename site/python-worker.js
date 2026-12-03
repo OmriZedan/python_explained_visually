@@ -3,11 +3,21 @@ const outputLimit = 4000;
 
 self.onmessage = async ({ data: { code, checks, inputs, files } }) => {
   let python;
+  let startupErrors = '';
   try {
     importScripts(indexURL + 'pyodide.js');
-    python = await loadPyodide({ indexURL, stdin: () => null });
-  } catch {
-    self.postMessage({ type: 'load-error' });
+    python = await loadPyodide({
+      indexURL,
+      stdin: () => null,
+      // Set the worker's locale before Python imports its encoding modules.
+      env: { LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8', PYTHONUTF8: '1' },
+      stderr: (line) => {
+        startupErrors = (startupErrors + line + '\n').slice(-outputLimit);
+      },
+    });
+  } catch (error) {
+    const detail = [startupErrors.trim(), String(error)].filter(Boolean).join('\n');
+    self.postMessage({ type: 'load-error', detail: detail.slice(-outputLimit) });
     return;
   }
 
